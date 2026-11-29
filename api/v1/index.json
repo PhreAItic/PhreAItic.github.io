@@ -1,7 +1,7 @@
 {
  "name": "PhreAItic read-only forecast API",
  "version": "v1",
- "generated": "2026-11-27",
+ "generated": "2026-11-29",
  "base_url": "https://phreaitic.github.io/api/v1",
  "auth": "none",
  "methods": "GET only; static JSON files",
@@ -33,9 +33,9 @@
   "country_layer_template": "https://phreaitic.github.io/api/v1/{CC}/{layer}.json"
  },
  "totals": {
-  "stations": 79471,
+  "stations": 82155,
   "countries": 107,
-  "grid_cells": 3669,
+  "grid_cells": 3704,
   "spi_tiles": 371,
   "spei_tiles": 320,
   "tws_tiles": 255
@@ -74,9 +74,9 @@
   },
   "AR": {
    "rivers": {
-    "stations": 228,
+    "stations": 232,
     "unit": "m3/s",
-    "generated": "2026-11-25",
+    "generated": "2026-11-28",
     "url": "https://phreaitic.github.io/api/v1/AR/rivers.json"
    }
   },
@@ -108,9 +108,9 @@
     "url": "https://phreaitic.github.io/api/v1/AU/gw.json"
    },
    "rivers": {
-    "stations": 3747,
+    "stations": 3746,
     "unit": "m3/s",
-    "generated": "2026-11-26",
+    "generated": "2026-11-28",
     "url": "https://phreaitic.github.io/api/v1/AU/rivers.json"
    },
    "temp": {
@@ -166,9 +166,9 @@
   },
   "BR": {
    "rivers": {
-    "stations": 1662,
+    "stations": 1870,
     "unit": "m3/s",
-    "generated": "2026-11-26",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/BR/rivers.json"
    }
   },
@@ -320,11 +320,17 @@
     "unit": "°C",
     "generated": "2026-11-22",
     "url": "https://phreaitic.github.io/api/v1/CZ/temp.json"
+   },
+   "snow": {
+    "stations": 21,
+    "unit": "mm",
+    "generated": "2026-11-29",
+    "url": "https://phreaitic.github.io/api/v1/CZ/snow.json"
    }
   },
   "DE": {
    "gw": {
-    "stations": 7290,
+    "stations": 7275,
     "unit": "m",
     "generated": "2026-11-27",
     "url": "https://phreaitic.github.io/api/v1/DE/gw.json"
@@ -342,23 +348,23 @@
     "url": "https://phreaitic.github.io/api/v1/DE/temp.json"
    },
    "snow": {
-    "stations": 44,
+    "stations": 385,
     "unit": "mm",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/DE/snow.json"
    }
   },
   "DK": {
    "gw": {
-    "stations": 294,
+    "stations": 293,
     "unit": "m",
     "generated": "2026-11-27",
     "url": "https://phreaitic.github.io/api/v1/DK/gw.json"
    },
    "rivers": {
-    "stations": 420,
+    "stations": 421,
     "unit": "m3/s",
-    "generated": "2026-11-26",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/DK/rivers.json"
    },
    "temp": {
@@ -460,9 +466,9 @@
     "url": "https://phreaitic.github.io/api/v1/FR/temp.json"
    },
    "snow": {
-    "stations": 51,
+    "stations": 54,
     "unit": "mm",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/FR/snow.json"
    },
    "gw": {
@@ -534,9 +540,9 @@
   },
   "GR": {
    "rivers": {
-    "stations": 13,
+    "stations": 14,
     "unit": "m3/s",
-    "generated": "2026-11-22",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/GR/rivers.json"
    }
   },
@@ -645,10 +651,16 @@
    }
   },
   "IT": {
+   "gw": {
+    "stations": 141,
+    "unit": "m",
+    "generated": "2026-11-29",
+    "url": "https://phreaitic.github.io/api/v1/IT/gw.json"
+   },
    "rivers": {
-    "stations": 123,
+    "stations": 351,
     "unit": "m3/s",
-    "generated": "2026-11-25",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/IT/rivers.json"
    },
    "temp": {
@@ -666,9 +678,9 @@
     "url": "https://phreaitic.github.io/api/v1/JP/gw.json"
    },
    "rivers": {
-    "stations": 9,
+    "stations": 166,
     "unit": "m3/s",
-    "generated": "2026-11-23",
+    "generated": "2026-11-28",
     "url": "https://phreaitic.github.io/api/v1/JP/rivers.json"
    },
    "snow": {
@@ -1154,27 +1166,27 @@
   },
   "US": {
    "gw": {
-    "stations": 5296,
+    "stations": 5306,
     "unit": "m",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/US/gw.json"
    },
    "rivers": {
-    "stations": 12174,
+    "stations": 13731,
     "unit": "m3/s",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/US/rivers.json"
    },
    "temp": {
-    "stations": 1378,
+    "stations": 1407,
     "unit": "°C",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/US/temp.json"
    },
    "snow": {
     "stations": 2832,
     "unit": "mm",
-    "generated": "2026-11-27",
+    "generated": "2026-11-29",
     "url": "https://phreaitic.github.io/api/v1/US/snow.json"
    }
   },
