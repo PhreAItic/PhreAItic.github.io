@@ -1,70 +1,83 @@
-# Missing water, stage 5: emulated groundwater-irrigation pumping, calibrated per country (2026-11-29)
+# Missing water, stage 5e: emulated groundwater-irrigation pumping, version 3 (2026-12-02)
 
-Calibration and test: Eurostat env_wat_abs groundwater abstraction for irrigation (agriculture where irrigation is not split), USGS state irrigation groundwater (USA, summed) and CGWB 2022 (India, one year), 32 countries with 5+ years, 2005-2024. Emulator: W = k x groundwater-equipped irrigated area (GMIA v5) x crop water deficit (CRU TS PET - GPCC P), per 1-degree cell.
+Weight actually-irrigated groundwater area (moved through time) x sqrt(deficit) at 5 arc-minutes, calibrated per US state per year (USGS), per Indian state (CGWB 2022), per
+European country per year (Eurostat); uncalibrated countries: the median k of all calibrated units, then a GRACE floor.
+Stored at 0.25 degree, yearly, with a band (calibrated sub-national x1.5, national x2, uncalibrated x3).
 
-| test | result |
-|---|---|
-| how much, ranking countries (Spearman, mean S vs reported) | +0.87 (countries reporting 10+ hm3: +0.86, n=16) |
-| how much, uncalibrated (leave-one-country-out median k): median emulated / reported | 0.98x; within x3 for 50%, within x10 for 88% |
-| which years, within a country (Pearson r, series that move, n=27) | median +0.38; positive for 81% |
-| k, median over all calibrated countries | 0.233 |
-| k for uncalibrated countries: median of the 6 large irrigators (>= 1 km3/yr) | 0.625; held out among them, emulated / reported ES 1.75x, FR 2.95x, GR 0.63x, IN 1.27x, TR 0.79x, US 0.78x (all within x3: True) |
-| aridity as a covariate of k (as in grace_pumping_k_regime) | not used: Spearman of log k with the deficit across countries +0.19, no gain held out |
+Uncalibrated k = 0.917; GRACE floor raised: {'AF': 1.14, 'CA': 1.05, 'KZ': 2.16, 'TM': 1.13}
 
-Per country:
-
-| iso2   |   years | use         |      W_hm3 |     k |   ratio_loo |   r_year |      cv |
-|:-------|--------:|:------------|-----------:|------:|------------:|---------:|--------:|
-| AL     |       8 | ABS_AGR_IR  |      8.08  | 1.056 |       0.223 |    0.159 |   0.119 |
-| BA     |      14 | ABS_AGR     |      1.691 | 0.406 |       0.563 |    0.016 |   0.254 |
-| BE     |      18 | ABS_AGR     |     38.511 | 1.669 |       0.14  |    0.842 |   0.152 |
-| BG     |      20 | ABS_AGR_IR  |      5.407 | 0.006 |      36.47  |    0.522 |   0.485 |
-| CY     |      20 | ABS_AGR_IR  |    119.27  | 0.322 |       0.708 |   -0.161 |   0.077 |
-| CZ     |      20 | ABS_AGR_IR  |      0.6   | 0.07  |       2.89  |    0.494 |   0.541 |
-| DE     |      16 | ABS_AGR     |    201.824 | 0.158 |       1.472 |    0.484 |   0.287 |
-| DK     |      20 | ABS_AGR_IR  |    201.34  | 0.273 |       0.837 |    0.752 |   0.331 |
-| EE     |      20 | ABS_AGR_IR  |      1.658 | 0.497 |       0.074 |   -0.524 |   1.23  |
-| ES     |      16 | ABS_AGR_IR  |   4533.22  | 0.401 |       0.569 |  nan     | nan     |
-| FR     |      19 | ABS_AGR     |   1153.39  | 0.237 |       0.923 |    0.889 |   0.172 |
-| GB     |      10 | ABS_AGR_IR  |     36.385 | 0.195 |       1.262 |    0.83  |   0.307 |
-| GR     |      20 | ABS_AGR_IR  |   4432.55  | 0.867 |       0.258 |    0.044 |   0.151 |
-| HU     |      14 | ABS_AGR_IR  |     23.784 | 0.063 |       2.899 |   -0.117 |   0.639 |
-| IE     |       7 | ABS_AGR_IR  |      0.554 | 1.868 |       0.12  |  nan     | nan     |
-| IN     |       1 | CGWB_IRR    | 208475     | 0.55  |       0.415 |  nan     | nan     |
-| LT     |      20 | ABS_AGR_IR  |      0.21  | 0.042 |       5.62  |    0.228 |   0.68  |
-| LV     |      20 | ABS_AGR_IR  |      0.243 | 0.228 |       1.046 |    0.35  |   0.344 |
-| ME     |       5 | ABS_AGR_IR  |      7.256 | 1.235 |       0.188 |  nan     | nan     |
-| MK     |      20 | ABS_AGR_IR  |      0.694 | 0.006 |      11.301 |   -0.158 |   1.96  |
-| MT     |      20 | ABS_AGR_IR  |     21.174 | 1.073 |       0.212 |   -0.193 |   0.157 |
-| NL     |      19 | ABS_AGR_IR  |     73.466 | 0.105 |       1.801 |    0.868 |   0.812 |
-| PL     |       5 | ABS_AGR_IR  |      2.102 | 0.058 |       4.372 |  nan     | nan     |
-| RO     |      20 | ABS_AGR_IR  |     10.15  | 0.009 |      18.737 |    0.507 |   0.924 |
-| RS     |      20 | ABS_AGR_IR  |      2.753 | 0.056 |       4.342 |    0.439 |   0.566 |
-| SE     |      16 | ABS_AGR_IR  |      9.688 | 0.08  |       2.964 |    0.135 |   0.212 |
-| SI     |      20 | ABS_AGR_IR  |      0.397 | 0.073 |       2.837 |    0.512 |   0.61  |
-| SK     |      20 | ABS_AGR_IR  |      3.573 | 0.07  |       3.296 |    0.58  |   0.374 |
-| TR     |      20 | ABS_AGR_IR  |   9225.1   | 0.7   |       0.339 |    0.379 |   0.236 |
-| UA     |      19 | ABS_AGR_IR  |      1.114 | 0.011 |       4.273 |    0.267 |   2.338 |
-| US     |      16 | USGS_IRR_GW |  95360.5   | 0.703 |       0.324 |    0.856 |   0.11  |
-| XK     |      12 | ABS_AGR_IR  |     26.216 | 0.444 |       0.388 |    0.274 |   0.632 |
-
-Layer: 175 countries, 7981 cells a year; emulated total 607593 hm3 in 2024 (1851 cells calibrated on a national total). Largest in 2024 (hm3):
+Global total: 598 km3 in 2024 (stage 5: 608; stage 5c: 626). Largest (hm3):
 
 | cc   |   W_hm3 |
 |:-----|--------:|
-| IN   |  216077 |
-| US   |  101472 |
-| CN   |   62662 |
-| IR   |   39568 |
-| PK   |   34990 |
-| MX   |   21922 |
-| SA   |   17403 |
-| TR   |   10411 |
-| BD   |    9214 |
-| SY   |    6517 |
-| YE   |    5480 |
-| AF   |    5211 |
+| IN   |  214826 |
+| US   |  103795 |
+| CN   |   79185 |
+| PK   |   32630 |
+| IR   |   31606 |
+| MX   |   17486 |
+| BD   |   14975 |
+| TR   |   12469 |
+| SA   |   10582 |
+| BR   |    6078 |
+| SY   |    4836 |
+| ES   |    4603 |
 
-Reading: the ranking and the dry years come from the irrigated-area map and the deficit; the level holds only where k is calibrated on a national total. Elsewhere it is a ranking with a level uncertain by several times. Many official series are flat or estimated (cv < 5%), which is why the year test keeps only those that move.
+## Independent check: France, measured BNPE groundwater irrigation per departement
 
-Published literature for scale: global groundwater irrigation about 545 km3/yr around 2000 (Siebert et al. 2010); India 208 km3 (CGWB 2022, used here), USA 80-100 km3 (USGS, used here).
+77 departements with > 0.1 hm3/yr of declared groundwater irrigation, 2012-2023 (94% of the volume measured). Spread of the national total: Spearman +0.74; median factor 2.26; within x2 for 42%. Year to year, 52 departements > 2 hm3/yr: median r +0.86, positive for 100%.
+
+
+
+# Missing water, stage 5d: tests toward a better unseen-pumping layer (2026-12-02)
+
+W = k x area x sqrt(deficit). Units with published groundwater-irrigation pumping: European countries (Eurostat), US states (USGS
+2000-2020), Indian states (CGWB 2022); French departements (BNPE measured) for spread and years only.
+
+## (A) Level where nothing is published (the unit's whole country left out)
+
+| area                                | k for unseen                |   units |   median_factor |   within_x2 |   within_x3 |   median_factor (>=100 hm3/yr) |   within_x2 (>=100 hm3/yr) |   within_x3 (>=100 hm3/yr) |
+|:------------------------------------|:----------------------------|--------:|----------------:|------------:|------------:|-------------------------------:|---------------------------:|---------------------------:|
+| A0 equipped                         | median k of other countries |      83 |            2.43 |        0.37 |        0.61 |                           2.16 |                       0.4  |                       0.69 |
+| A0 equipped                         | ridge on covariates         |      83 |            2.16 |        0.45 |        0.7  |                           2    |                       0.48 |                       0.73 |
+| A1 actually irrigated               | median k of other countries |      83 |            2.22 |        0.45 |        0.72 |                           1.91 |                       0.52 |                       0.85 |
+| A1 actually irrigated               | ridge on covariates         |      83 |            2.12 |        0.46 |        0.75 |                           1.83 |                       0.52 |                       0.79 |
+| A2 equipped, through time           | median k of other countries |      83 |            2.28 |        0.41 |        0.69 |                           1.99 |                       0.5  |                       0.79 |
+| A2 equipped, through time           | ridge on covariates         |      83 |            2.13 |        0.46 |        0.7  |                           2.23 |                       0.48 |                       0.71 |
+| A3 actually irrigated, through time | median k of other countries |      83 |            1.95 |        0.55 |        0.77 |                           1.88 |                       0.67 |                       0.92 |
+| A3 actually irrigated, through time | ridge on covariates         |      83 |            2.22 |        0.45 |        0.76 |                           2.04 |                       0.5  |                       0.79 |
+
+## (B) Spread inside a country whose total is known
+
+| area                                | country                         |   years |   spearman |   median_factor |
+|:------------------------------------|:--------------------------------|--------:|-----------:|----------------:|
+| A0 equipped                         | US                              |      16 |      0.977 |            1.49 |
+| A0 equipped                         | IN                              |       1 |      0.987 |            1.97 |
+| A0 equipped                         | FR departements (BNPE measured) |      12 |      0.73  |            2.47 |
+| A1 actually irrigated               | US                              |      16 |      0.982 |            1.39 |
+| A1 actually irrigated               | IN                              |       1 |      0.987 |            1.98 |
+| A1 actually irrigated               | FR departements (BNPE measured) |      12 |      0.741 |            2.28 |
+| A2 equipped, through time           | US                              |      16 |      0.978 |            1.42 |
+| A2 equipped, through time           | IN                              |       1 |      0.982 |            1.98 |
+| A2 equipped, through time           | FR departements (BNPE measured) |      12 |      0.708 |            2.5  |
+| A3 actually irrigated, through time | US                              |      16 |      0.983 |            1.35 |
+| A3 actually irrigated, through time | IN                              |       1 |      0.982 |            2.04 |
+| A3 actually irrigated, through time | FR departements (BNPE measured) |      12 |      0.74  |            2.23 |
+
+## (C) Year to year
+
+| area                                | units              |   n |   median_r |   share_positive |
+|:------------------------------------|:-------------------|----:|-----------:|-----------------:|
+| A0 equipped                         | European countries |  14 |      0.419 |             0.79 |
+| A0 equipped                         | US states          |  38 |      0.653 |             1    |
+| A0 equipped                         | FR departements    |  52 |      0.794 |             0.96 |
+| A1 actually irrigated               | European countries |  14 |      0.43  |             0.79 |
+| A1 actually irrigated               | US states          |  38 |      0.647 |             1    |
+| A1 actually irrigated               | FR departements    |  52 |      0.802 |             0.96 |
+| A2 equipped, through time           | European countries |  14 |      0.355 |             0.71 |
+| A2 equipped, through time           | US states          |  38 |      0.627 |             0.97 |
+| A2 equipped, through time           | FR departements    |  52 |      0.793 |             0.96 |
+| A3 actually irrigated, through time | European countries |  14 |      0.357 |             0.71 |
+| A3 actually irrigated, through time | US states          |  38 |      0.6   |             0.97 |
+| A3 actually irrigated, through time | FR departements    |  52 |      0.802 |             0.96 |
+
