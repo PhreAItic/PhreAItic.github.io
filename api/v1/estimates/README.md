@@ -2,6 +2,115 @@
 
 Each section is the research report behind one file of this folder, as committed in the project's research log.
 
+<a id="dynamics-world"></a>
+# Ungauged stage W1: a station's weekly behaviour rebuilt from its neighbours, every country held (2026-12-05)
+
+Each station hidden; its standardized weekly series rebuilt from the 5 nearest stations within 50 km (same layer, no co-located
+sensor): D1 any network, D2 the same network first (a network measures one kind of thing: flow, river level, lake level). Countries from
+Natural Earth 1:50m. NSE / r of the standardized series; low weeks = below the station's own 10th percentile.
+
+## Rivers and lakes (flow or level)
+
+| donors                    |   stations |   countries |   nse_median |   nse>0.5 |   r_median |   low_weeks_hit |   low_weeks_false_alarm |
+|:--------------------------|-----------:|------------:|-------------:|----------:|-----------:|----------------:|------------------------:|
+| D1 nearest 5, any network |      45603 |          47 |        0.622 |     0.591 |      0.804 |           0.482 |                   0.469 |
+| D2 same network first     |      45603 |          47 |        0.677 |     0.631 |      0.835 |           0.512 |                   0.44  |
+
+By distance to the nearest station:
+
+| km       |   stations |   nse_D1 |   nse_D2 |   r_D2 |
+|:---------|-----------:|---------:|---------:|-------:|
+| < 5 km   |      19407 |    0.51  |    0.581 |  0.784 |
+| 5-10 km  |      10419 |    0.683 |    0.733 |  0.864 |
+| 10-25 km |      12575 |    0.7   |    0.745 |  0.869 |
+| 25-50 km |       3202 |    0.595 |    0.626 |  0.808 |
+
+Countries with >= 20 stations:
+
+| cc   |   stations |   nse_D1 |   nse_D2 |   r_D2 |   low_hit_D2 |
+|:-----|-----------:|---------:|---------:|-------:|-------------:|
+| US   |      23059 |    0.657 |    0.719 |  0.858 |        0.548 |
+| AU   |       5551 |    0.544 |    0.634 |  0.81  |        0.46  |
+| GB   |       3060 |    0.656 |    0.651 |  0.816 |        0.442 |
+| BR   |       2585 |   -0.019 |    0.032 |  0.448 |        0.36  |
+| CA   |       1970 |    0.728 |    0.747 |  0.874 |        0.536 |
+| TH   |       1113 |    0.389 |    0.483 |  0.718 |        0.393 |
+| FI   |        855 |    0.71  |    0.729 |  0.857 |        0.569 |
+| NZ   |        714 |    0.646 |    0.684 |  0.836 |        0.595 |
+| BE   |        689 |    0.694 |    0.705 |  0.849 |        0.513 |
+| CZ   |        577 |    0.793 |    0.794 |  0.896 |        0.631 |
+| IN   |        549 |    0.293 |    0.353 |  0.658 |        0.352 |
+| JP   |        523 |    0.074 |    0.076 |  0.43  |        0.221 |
+| DK   |        502 |    0.766 |    0.816 |  0.908 |        0.606 |
+| NO   |        479 |    0.776 |    0.776 |  0.884 |        0.607 |
+| DE   |        469 |    0.818 |    0.825 |  0.909 |        0.583 |
+| ES   |        441 |    0.281 |    0.322 |  0.612 |        0.349 |
+| IT   |        375 |    0.476 |    0.427 |  0.682 |        0.372 |
+| FR   |        334 |    0.749 |    0.746 |  0.873 |        0.583 |
+| SE   |        307 |    0.673 |    0.646 |  0.817 |        0.536 |
+| IE   |        287 |    0.884 |    0.878 |  0.938 |        0.675 |
+| CH   |        247 |    0.66  |    0.736 |  0.862 |        0.571 |
+| CO   |        205 |   -0.172 |   -0.215 |  0.367 |        0.25  |
+| AR   |        177 |    0.538 |    0.544 |  0.811 |        0.674 |
+| SI   |        158 |    0.823 |    0.823 |  0.91  |        0.633 |
+| NL   |        124 |    0.74  |    0.801 |  0.9   |        0.632 |
+| EE   |         56 |    0.875 |    0.875 |  0.937 |        0.673 |
+| ??   |         50 |    0.08  |    0.099 |  0.434 |        0.374 |
+| PR   |         47 |    0.786 |    0.795 |  0.894 |        0.605 |
+
+## Groundwater levels
+
+| donors                    |   stations |   countries |   nse_median |   nse>0.5 |   r_median |   low_weeks_hit |   low_weeks_false_alarm |
+|:--------------------------|-----------:|------------:|-------------:|----------:|-----------:|----------------:|------------------------:|
+| D1 nearest 5, any network |      46776 |          44 |        0.692 |     0.66  |      0.845 |           0.609 |                   0.381 |
+| D2 same network first     |      46776 |          44 |        0.695 |     0.667 |      0.846 |           0.61  |                   0.381 |
+
+By distance to the nearest station:
+
+| km       |   stations |   nse_D1 |   nse_D2 |   r_D2 |
+|:---------|-----------:|---------:|---------:|-------:|
+| < 5 km   |      37826 |    0.754 |    0.753 |  0.877 |
+| 5-10 km  |       4953 |    0.434 |    0.45  |  0.702 |
+| 10-25 km |       3198 |    0.355 |    0.419 |  0.677 |
+| 25-50 km |        799 |    0.107 |    0.227 |  0.594 |
+
+Countries with >= 20 stations:
+
+| cc   |   stations |   nse_D1 |   nse_D2 |   r_D2 |   low_hit_D2 |
+|:-----|-----------:|---------:|---------:|-------:|-------------:|
+| NL   |      19373 |    0.822 |    0.824 |  0.913 |        0.711 |
+| DE   |       8326 |    0.763 |    0.765 |  0.884 |        0.633 |
+| US   |       5645 |    0.401 |    0.48  |  0.728 |        0.475 |
+| AU   |       2644 |    0.493 |    0.523 |  0.751 |        0.535 |
+| GB   |       1887 |    0.443 |    0.433 |  0.69  |        0.526 |
+| IN   |       1738 |    0.436 |    0.435 |  0.688 |        0.429 |
+| NZ   |        923 |    0.484 |    0.455 |  0.697 |        0.474 |
+| CZ   |        813 |    0.666 |    0.661 |  0.82  |        0.571 |
+| BE   |        711 |    0.562 |    0.562 |  0.763 |        0.488 |
+| ES   |        582 |    0.552 |    0.566 |  0.778 |        0.512 |
+| KR   |        563 |    0.143 |    0.207 |  0.539 |        0.277 |
+| FR   |        541 |    0.547 |    0.547 |  0.754 |        0.494 |
+| CA   |        490 |    0.168 |    0.39  |  0.658 |        0.416 |
+| DK   |        334 |    0.366 |    0.366 |  0.647 |        0.439 |
+| SE   |        295 |    0.639 |    0.65  |  0.819 |        0.591 |
+| CU   |        258 |    0.509 |    0.509 |  0.727 |        0.5   |
+| ZA   |        183 |    0.401 |    0.401 |  0.646 |        0.353 |
+| PT   |        175 |    0.501 |    0.524 |  0.756 |        0.512 |
+| IE   |        152 |    0.624 |    0.622 |  0.802 |        0.568 |
+| JM   |        147 |    0.406 |    0.406 |  0.671 |        0.444 |
+| IT   |        142 |    0.632 |    0.632 |  0.804 |        0.543 |
+| LV   |        136 |    0.305 |    0.314 |  0.618 |        0.41  |
+| EE   |        119 |    0.302 |    0.302 |  0.624 |        0.406 |
+| AT   |         96 |    0.549 |    0.549 |  0.755 |        0.515 |
+| CH   |         82 |    0.741 |    0.751 |  0.875 |        0.562 |
+| SI   |         79 |    0.709 |    0.709 |  0.848 |        0.58  |
+| CR   |         71 |    0.429 |    0.429 |  0.693 |        0.475 |
+| PL   |         63 |    0.782 |    0.752 |  0.871 |        0.595 |
+| HR   |         42 |    0.695 |    0.695 |  0.834 |        0.577 |
+| NO   |         37 |    0.499 |    0.499 |  0.727 |        0.488 |
+| PR   |         31 |    0.488 |    0.488 |  0.75  |        0.519 |
+
+
 <a id="ungauged-rivers"></a>
 # Ungauged rivers, stage R1: French gauges rebuilt from the others and the GloFAS drainage network (2026-12-05)
 
@@ -38,6 +147,13 @@ abs_q90_err: error of the low flow exceeded 90 % of weeks.
 | 20-40 km |  57 |        0.567 |        0.694 |             0.21  |
 | > 40 km  |   3 |        0.6   |        0.597 |             0.283 |
 
+Verdict: an ungauged French river point within 20 km of a gauge can be given its weekly flow with median KGE 0.74-0.76 and NSE
+0.84-0.86 (M5: the nested gauge on the same river, scaled by catchment area, blended with the 5 nearest gauges' specific flow).
+Quality falls with distance: 20-40 km, KGE 0.57; beyond, too few cases. The drainage network adds real value (nested gauges:
+NSE 0.78 vs 0.75 for the nearest gauge alone; blend 0.85). The learned model (M4) does not beat the simple blend. Weak point: low
+flows (median error 36 %), which depend on geology the method does not see yet. Sparse networks (most of the world) will sit in the
+20-40 km+ class or worse: there the next step is a rainfall-runoff or GloFAS-type simulation corrected by the nearest gauges.
+Sources: Hub'Eau hydrometry (Etalab), GloFAS v4 static maps (JRC, CC BY 4.0, data/global/glofas, not committed).
 
 # Ungauged rivers, stage R2: low flows corrected with catchment geology and soils (2026-12-05)
 
@@ -492,6 +608,13 @@ GPCC rain and SSEBop actual ET, 10 years (2013-2022), 0.5-degree cells summed pe
 | TLAXCALA            |      307 |             35 |            38 |              371 |
 | AGUASCALIENTES      |     1965 |            227 |           256 |              326 |
 
+
+Update (stage 8b, same day): multiplying the surplus by an infiltration share learned from the other states fixes the level: one
+national share brings the state level from x7.7 to x2.1 (national total 105 vs 104 km3) with the ranking kept (Spearman 0.60);
+a share depending on the deep-soil conductivity and slope of GloFAS v4 (GwPerc is a fill value over Mexico) evens the split
+across states a little (share factor 1.70 -> 1.52) but not the level (x2.1) and ranks worse (0.55). Geology at 0.05 degree is too
+coarse for karst and volcanic aquifers (Yucatan, the Neovolcanic axis). Recharge per state within about x2: a screening figure
+where decrees are stale; per aquifer it needs the aquifer outlines (CONAGUA SIGA, unreachable from here).
 
 <a id="public-supply"></a>
 # Missing water, stage 9i: US public-supply groundwater pumping per HUC12, nowcast and meter checks (2026-12-03)

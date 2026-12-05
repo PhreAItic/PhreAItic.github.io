@@ -66,15 +66,18 @@ footer{max-width:1100px;margin:24px auto;padding:0 16px 32px;color:var(--soft);f
 <script>
 const A = "api/v1/estimates/";
 const LAYERS = [
+  {key:"river_dynamics_ungauged_world", label:"Rivers & lakes, behaviour (world)", metric:"nse_net", name:"NSE", good:0.7, bad:0.4, hi:true, unit:""},
+  {key:"groundwater_dynamics_ungauged_world", label:"Groundwater, behaviour (world)", metric:"nse_net", name:"NSE", good:0.7, bad:0.4, hi:true, unit:""},
   {key:"river_flow_ungauged_fr", label:"Rivers (France)", metric:"kge", name:"KGE", good:0.75, bad:0.5, hi:true, unit:""},
   {key:"groundwater_level_ungauged_nl", label:"Groundwater level (Netherlands)", metric:"L2_abs_err", name:"mean-level error", good:0.25, bad:0.75, hi:false, unit:" m"},
   {key:"water_temperature_ungauged", label:"Water temperature", metric:"T2_rmse", name:"RMSE", good:1.5, bad:2.5, hi:false, unit:" °C"},
   {key:"snow_water_ungauged_us", label:"Snow water (US)", metric:"S4_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
+  {key:"snow_water_ungauged_ca", label:"Snow water (Canada)", metric:"S4_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
   {key:"cooling_water_withdrawal_us", label:"Cooling water (US plants)", metric:"model_over_reported", name:"model / reported", good:1.5, bad:2, hi:null, unit:""}
 ];
 const cs = getComputedStyle(document.documentElement);
 const C = {good:cs.getPropertyValue("--good").trim(), mid:cs.getPropertyValue("--mid").trim(), bad:cs.getPropertyValue("--bad").trim()};
-const map = L.map("map", {worldCopyJump:true}).setView([45, 5], 4);
+const map = L.map("map", {worldCopyJump:true, preferCanvas:true}).setView([45, 5], 4);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
 let group = L.layerGroup().addTo(map);
 const cache = {};
@@ -91,19 +94,20 @@ async function show(L){
   const d = await get(L.key); group.clearLayers();
   if (!d){ document.getElementById("layercard").textContent = "Not published yet."; return; }
   const ci = Object.fromEntries(d.columns.map((c, i) => [c, i]));
-  const pts = [];
+  const pts = []; RAD = d.rows.length > 5000 ? 2.5 : 4;
   for (const r of d.rows){
     const lat = r[ci.lat], lon = r[ci.lon], v = r[ci[L.metric]];
     if (lat === null || lon === null) continue;
     const k = cls(L, v); pts.push([lat, lon]);
-    L_circle(lat, lon, C[k], `${L.name}: ${fmt(v)}${L.unit}` + (ci.code !== undefined ? `<br>${r[ci.code]}` : "") + (ci.km !== undefined ? `<br>nearest other station ${fmt(r[ci.km],1)} km` : ""));
+    L_circle(lat, lon, C[k], `${L.name}: ${fmt(v)}${L.unit}` + (ci.code !== undefined ? `<br>${r[ci.code]}` : "") + (ci.cc !== undefined ? `<br>${r[ci.cc]} · network ${r[ci.net]}` : "") + (ci.km !== undefined ? `<br>nearest other station ${fmt(r[ci.km],1)} km` : ""));
   }
   if (pts.length) map.fitBounds(pts, {padding:[20,20], maxZoom:7});
   const desc = L.hi === null ? `within x${L.good} / x${L.bad}` : (L.hi ? `≥ ${L.good} / ≥ ${L.bad}` : `≤ ${L.good}${L.unit} / ≤ ${L.bad}${L.unit}`);
   document.getElementById("legend").innerHTML = `<span><span class="dot" style="background:${C.good}"></span>good (${L.name} ${desc.split(" / ")[0]})</span><span><span class="dot" style="background:${C.mid}"></span>fair (${desc.split(" / ")[1]})</span><span><span class="dot" style="background:${C.bad}"></span>poor</span><span>${pts.length.toLocaleString()} hidden stations</span>`;
   document.getElementById("layercard").innerHTML = `<div class="what">${d.what}</div><div>${d.how}</div><div class="trust">Test: ${d.evidence.headline}. ${d.caveat}</div><div class="trust">Sources: ${d.attribution}</div>`;
 }
-function L_circle(lat, lon, col, html){ L.circleMarker([lat, lon], {radius:4, color:col, fillColor:col, fillOpacity:.8, weight:1}).bindPopup(html).addTo(group); }
+let RAD = 4;
+function L_circle(lat, lon, col, html){ L.circleMarker([lat, lon], {radius:RAD, color:col, fillColor:col, fillOpacity:.8, weight:1}).bindPopup(html).addTo(group); }
 const bar = document.getElementById("layers");
 (async () => {
   const ready = [];
