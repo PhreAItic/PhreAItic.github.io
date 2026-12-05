@@ -16,6 +16,11 @@
    "what": "weekly water temperature where there is no sensor: how well it is rebuilt, tested at 4,587 stations of the project's temperature networks each hidden in turn",
    "trust": "median RMSE 1.5 C (1.35 C with a station within 10 km), NSE 0.91"
   },
+  "snow_water_ungauged_us": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/snow_water_ungauged_us.json",
+   "what": "weekly snow water equivalent where there is no SNOTEL station: how well it is rebuilt, tested at 911 stations each hidden in turn",
+   "trust": "median NSE 0.61; April-1 SWE within 32 % (nearest station alone 52 %); peak within 27 %"
+  },
   "river_dynamics_ungauged_world": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_dynamics_ungauged_world.json",
    "what": "the weekly behaviour (highs, lows, timing) of a river or lake series at a point with no station, every country: how well it is rebuilt, tested at 45,603 stations in 47 countries each hidden in turn",
@@ -31,6 +36,11 @@
    "what": "weekly snow water equivalent where there is no Canadian snow station: how well it is rebuilt, tested at 902 CanSWE stations (pillows and snow courses) each hidden in turn",
    "trust": "median NSE 0.69; April-1 SWE within 24 %, yearly peak within 18 %"
   },
+  "network_losses_fr": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/network_losses_fr.json",
+   "what": "water lost from French drinking-water networks per departement and year, 2012-2024, with the services that do not declare it filled (hm3)",
+   "trust": "departement totals with hidden services filled: 18 % WAPE (services never reporting) to 19 % (services with history)"
+  },
   "recharge_mx": {
    "file": "https://phreaitic.github.io/api/v1/estimates/recharge_mx.json",
    "what": "groundwater recharge per Mexican state (hm3/yr): emulated from rain and satellite evapotranspiration, against the official decree figure",
@@ -44,6 +54,11 @@
   "cooling_water_withdrawal_us": {
    "file": "https://phreaitic.github.io/api/v1/estimates/cooling_water_withdrawal_us.json",
    "what": "annual cooling-water withdrawal of US power plants in 2024 (million gallons): reported, and emulated with the plant hidden from the model",
+   "trust": "a hidden plant's annual volume within a typical x1.35; 77 % within x2; month-to-month r 0.87-0.92"
+  },
+  "cooling_water_consumption_us": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/cooling_water_consumption_us.json",
+   "what": "annual cooling-water consumption of US power plants in 2024 (million gallons): reported, and emulated with the plant hidden from the model",
    "trust": "a hidden plant's annual volume within a typical x1.35; 77 % within x2; month-to-month r 0.87-0.92"
   },
   "public_supply_groundwater_us_states": {
