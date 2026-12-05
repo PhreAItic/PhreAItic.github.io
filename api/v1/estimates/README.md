@@ -304,6 +304,34 @@ April-1 SWE, the figure water-supply forecasts start from, is within a median 32
 27 %. It holds within 25 km of a station (NSE 0.60-0.67) and falls off beyond (0.26 at 50-150 km). Snow at a point varies with
 slope, aspect and wind more than any network sees: sell basin or elevation-band totals, not single points.
 
+<a id="snow-water-ca"></a>
+# Missing-data item 12: snow water equivalent where there is no station (Canada, CanSWE, 2026-12-05)
+
+939 CanSWE stations (pillows and snow courses, >= 60 readings), weekly SWE November-June 2001-2025, each hidden in turn.
+
+| method                       |   stations |   nse_median |   nse>0.5 |   apr1_abs_err_median |   peak_abs_err_median |
+|:-----------------------------|-----------:|-------------:|----------:|----------------------:|----------------------:|
+| nearest station              |        645 |        0.666 |     0.452 |                 0.238 |                 0.203 |
+| 5-station blend              |        892 |        0.689 |     0.627 |                 0.238 |                 0.175 |
+| blend x elevation regression |        861 |        0.594 |     0.524 |                 0.237 |                 0.206 |
+| learned (donors + elevation) |        902 |        0.578 |     0.561 |                 0.255 |                 0.204 |
+
+## By distance to the nearest other station
+
+| km        |   stations |   nse_S4 |   apr1_err_S4 |
+|:----------|-----------:|---------:|--------------:|
+| < 10 km   |        333 |    0.548 |         0.276 |
+| 10-25 km  |        279 |    0.668 |         0.327 |
+| 25-50 km  |        174 |    0.532 |         0.202 |
+| 50-150 km |         83 |    0.373 |         0.233 |
+
+
+## Verdict (2026-12-05)
+
+In Canada the plain 5-station blend (S2) is best: NSE 0.69, April-1 SWE within 24 %, peak within 18 % (the US: S4 0.61 / 32 %).
+Snow courses are read once or twice a month, too few points to train the learned model (S4 0.58); the elevation regression
+hurts where donors sit in other valleys. S2 is the Canadian method.
+
 <a id="small-reservoirs"></a>
 # Missing-data item 11 (pilot): how full a small reservoir is, from Sentinel-2 water area (2026-12-05)
 

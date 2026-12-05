@@ -72,7 +72,7 @@ const LAYERS = [
   {key:"groundwater_level_ungauged_nl", label:"Groundwater level (Netherlands)", metric:"L2_abs_err", name:"mean-level error", good:0.25, bad:0.75, hi:false, unit:" m"},
   {key:"water_temperature_ungauged", label:"Water temperature", metric:"T2_rmse", name:"RMSE", good:1.5, bad:2.5, hi:false, unit:" °C"},
   {key:"snow_water_ungauged_us", label:"Snow water (US)", metric:"S4_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
-  {key:"snow_water_ungauged_ca", label:"Snow water (Canada)", metric:"S4_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
+  {key:"snow_water_ungauged_ca", label:"Snow water (Canada)", metric:"S2_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
   {key:"cooling_water_withdrawal_us", label:"Cooling water (US plants)", metric:"model_over_reported", name:"model / reported", good:1.5, bad:2, hi:null, unit:""}
 ];
 const cs = getComputedStyle(document.documentElement);
