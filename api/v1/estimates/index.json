@@ -19,7 +19,7 @@
   "groundwater_dynamics_ungauged_world": {
    "file": "https://phreaitic.github.io/api/v1/estimates/groundwater_dynamics_ungauged_world.json",
    "what": "the weekly behaviour (highs, lows, timing) of a groundwater series at a point with no station, every country: how well it is rebuilt, tested at 46,776 stations in 44 countries each hidden in turn",
-   "trust": "median NSE 0.70 (r 0.85) worldwide; 0.75 with a well within 5 km, 0.42 at 10-25 km; Netherlands 0.82, Belgium 0.80"
+   "trust": "median NSE 0.70 (r 0.85) worldwide; 0.75 with a well within 5 km, 0.42 at 10-25 km; Netherlands 0.82; weakest in Korea, Canada and the US (0.2-0.5), where wells are sparse and deep"
   },
   "recharge_mx": {
    "file": "https://phreaitic.github.io/api/v1/estimates/recharge_mx.json",
