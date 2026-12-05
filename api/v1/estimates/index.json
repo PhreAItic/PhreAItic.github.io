@@ -11,6 +11,11 @@
    "what": "weekly groundwater level at a Dutch point with no well: how well it is rebuilt, tested at 14,835 BRO filters each hidden in turn (other filters of the same borehole never used)",
    "trust": "mean level within a median 0.24 m (71 % within 0.5 m); weekly movement NSE 0.80 (r 0.94); level degrades beyond 1 km, movement holds"
   },
+  "water_temperature_ungauged": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/water_temperature_ungauged.json",
+   "what": "weekly water temperature where there is no sensor: how well it is rebuilt, tested at 4,587 stations of the project's temperature networks each hidden in turn",
+   "trust": "median RMSE 1.5 C (1.35 C with a station within 10 km), NSE 0.91"
+  },
   "river_dynamics_ungauged_world": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_dynamics_ungauged_world.json",
    "what": "the weekly behaviour (highs, lows, timing) of a river or lake series at a point with no station, every country: how well it is rebuilt, tested at 45,603 stations in 47 countries each hidden in turn",
