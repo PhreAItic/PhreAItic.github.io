@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-05",
+ "files": {
+  "groundwater_level_ungauged_nl": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/groundwater_level_ungauged_nl.json",
+   "what": "weekly groundwater level at a Dutch point with no well: how well it is rebuilt, tested at 14,835 BRO filters each hidden in turn (other filters of the same borehole never used)",
+   "trust": "mean level within a median 0.24 m (71 % within 0.5 m); weekly movement NSE 0.80 (r 0.94); level degrades beyond 1 km, movement holds"
+  },
+  "recharge_mx": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/recharge_mx.json",
+   "what": "groundwater recharge per Mexican state (hm3/yr): emulated from rain and satellite evapotranspiration, against the official decree figure",
+   "trust": "state level within a typical x2.1 (raw surplus: x7.7), ranking Spearman 0.60; national total 105 vs 104 km3"
+  },
+  "reservoir_fill_es_pilot": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/reservoir_fill_es_pilot.json",
+   "what": "monthly percent full of 20 small Spanish reservoirs (1-60 hm3) from Sentinel-2 water area alone, next to the measured value (pilot)",
+   "trust": "10 of 20 reservoirs track storage at Spearman 0.70-0.97; median error of percent full 19.5 points (leave-one-reservoir-out)"
+  },
+  "cooling_water_withdrawal_us": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/cooling_water_withdrawal_us.json",
+   "what": "annual cooling-water withdrawal of US power plants in 2024 (million gallons): reported, and emulated with the plant hidden from the model",
+   "trust": "a hidden plant's annual volume within a typical x1.35; 77 % within x2; month-to-month r 0.87-0.92"
+  },
+  "public_supply_groundwater_us_states": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/public_supply_groundwater_us_states.json",
+   "what": "groundwater pumped for public supply per US state and year (hm3), 2000-2020 USGS model and 2021-2025 nowcast",
+   "trust": "level against meters x0.81-x1.09 (Indiana, Minnesota); state error 2-3 % one to five years after the USGS series ends"
+  },
+  "monthly_profiles": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/monthly_profiles.json",
+   "what": "share of a year's volume pumped each month",
+   "trust": "crop-need profile misplaces 13.5 % of the year (flat 27.5 %); drinking-water demand: a regional calendar misplaces 2.8 %"
+  }
+ },
+ "methods_and_tests": "https://phreaitic.github.io/api/v1/estimates/README.md",
+ "page": "https://phreaitic.github.io/estimates.html"
+}

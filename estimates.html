@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhreAItic: Estimates where nothing is measured</title>
+<meta name="description" content="River flow, groundwater level, water temperature, snow, network losses, recharge, reservoir fill and cooling water where no station, meter or report exists, each with the test that says how far to trust it.">
+<link rel="canonical" href="https://phreaitic.github.io/estimates.html">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--bg:#F6F4EE;--panel:#FFFFFF;--ink:#14232B;--soft:#4A5A62;--rule:#D8D2C6;--accent:#1C6E8C;--good:#1F6F9B;--mid:#8FA9B3;--bad:#C9602A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1A1F;--panel:#16252C;--ink:#E8EEF0;--soft:#A9BAC1;--rule:#2A3B43;--accent:#5BB3D6;--good:#5BB3D6;--mid:#5E7680;--bad:#E8935F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:16px}
+header a{color:var(--accent)}
+h1{font-size:28px;margin:8px 0 4px}
+h2{font-size:21px;margin:28px 0 8px}
+p.lead{color:var(--soft);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bar button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px}
+.bar button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#map{height:460px;border:1px solid var(--rule);border-radius:8px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:10px 0}
+.card .what{font-weight:600}
+.card .trust{color:var(--soft);font-size:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);margin-top:6px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.wrap{overflow-x:auto}
+select{font:inherit;padding:4px 6px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px}
+footer{max-width:1100px;margin:24px auto;padding:0 16px 32px;color:var(--soft);font-size:13px}
+</style>
+<header>
+  <a href="index.html">PhreAItic</a> · <a href="trust_page.html">Coverage and performance</a>
+  <h1>Estimates where nothing is measured</h1>
+  <p class="lead">Values the project emulates where no station, meter or report exists. Each was tested by hiding real measurements and rebuilding them; the map shows how well each hidden station was rebuilt, so you can judge the estimate near any place. Data files and full methods: <a href="api/v1/estimates/index.json">api/v1/estimates</a>, <a href="api/v1/estimates/README.md">methods and tests</a>.</p>
+</header>
+<main>
+  <div class="bar" id="layers" role="group" aria-label="Map layer"></div>
+  <div id="map" role="img" aria-label="Map of test results for the chosen estimate"></div>
+  <div class="legend" id="legend"></div>
+  <div class="card" id="layercard"></div>
+
+  <h2>Water lost from French drinking-water networks</h2>
+  <p class="lead">Per departement, with services that do not declare losses filled. Year: <select id="lossyear"></select></p>
+  <div class="wrap"><table id="loss"></table></div>
+
+  <h2>Small reservoirs: percent full from satellite (pilot, Spain)</h2>
+  <p class="lead">Reservoir: <select id="resname"></select></p>
+  <div class="wrap"><table id="res"></table></div>
+
+  <h2>Groundwater recharge per Mexican state</h2>
+  <div class="wrap"><table id="rech"></table></div>
+
+  <h2>Groundwater for public supply, US states (hm3)</h2>
+  <p class="lead">2000-2020: USGS model; 2021-2025: nowcast.</p>
+  <div class="wrap"><table id="ps"></table></div>
+
+  <h2>All estimates and how far to trust them</h2>
+  <div id="cards"></div>
+</main>
+<footer>Estimates, not measurements. Every value comes from named public sources (see each file's attribution). Not for safety-critical decisions.</footer>
+<script>
+const A = "api/v1/estimates/";
+const LAYERS = [
+  {key:"river_flow_ungauged_fr", label:"Rivers (France)", metric:"kge", name:"KGE", good:0.75, bad:0.5, hi:true, unit:""},
+  {key:"groundwater_level_ungauged_nl", label:"Groundwater level (Netherlands)", metric:"L2_abs_err", name:"mean-level error", good:0.25, bad:0.75, hi:false, unit:" m"},
+  {key:"water_temperature_ungauged", label:"Water temperature", metric:"T2_rmse", name:"RMSE", good:1.5, bad:2.5, hi:false, unit:" °C"},
+  {key:"snow_water_ungauged_us", label:"Snow water (US)", metric:"S4_nse", name:"NSE", good:0.6, bad:0.3, hi:true, unit:""},
+  {key:"cooling_water_withdrawal_us", label:"Cooling water (US plants)", metric:"model_over_reported", name:"model / reported", good:1.5, bad:2, hi:null, unit:""}
+];
+const cs = getComputedStyle(document.documentElement);
+const C = {good:cs.getPropertyValue("--good").trim(), mid:cs.getPropertyValue("--mid").trim(), bad:cs.getPropertyValue("--bad").trim()};
+const map = L.map("map", {worldCopyJump:true}).setView([45, 5], 4);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+let group = L.layerGroup().addTo(map);
+const cache = {};
+async function get(k){ if(!cache[k]){ const r = await fetch(A + k + ".json"); cache[k] = r.ok ? await r.json() : null; } return cache[k]; }
+function cls(L, v){
+  if (v === null || v === undefined) return "mid";
+  if (L.hi === null){ const f = Math.max(v, 1/v); return f <= L.good ? "good" : f <= L.bad ? "mid" : "bad"; }
+  if (L.hi) return v >= L.good ? "good" : v >= L.bad ? "mid" : "bad";
+  return v <= L.good ? "good" : v <= L.bad ? "mid" : "bad";
+}
+function fmt(v, n=2){ return (v === null || v === undefined) ? "–" : (Math.round(v * 10**n) / 10**n).toLocaleString(); }
+async function show(L){
+  document.querySelectorAll("#layers button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === L.key));
+  const d = await get(L.key); group.clearLayers();
+  if (!d){ document.getElementById("layercard").textContent = "Not published yet."; return; }
+  const ci = Object.fromEntries(d.columns.map((c, i) => [c, i]));
+  const pts = [];
+  for (const r of d.rows){
+    const lat = r[ci.lat], lon = r[ci.lon], v = r[ci[L.metric]];
+    if (lat === null || lon === null) continue;
+    const k = cls(L, v); pts.push([lat, lon]);
+    L_circle(lat, lon, C[k], `${L.name}: ${fmt(v)}${L.unit}` + (ci.code !== undefined ? `<br>${r[ci.code]}` : "") + (ci.km !== undefined ? `<br>nearest other station ${fmt(r[ci.km],1)} km` : ""));
+  }
+  if (pts.length) map.fitBounds(pts, {padding:[20,20], maxZoom:7});
+  const desc = L.hi === null ? `within x${L.good} / x${L.bad}` : (L.hi ? `≥ ${L.good} / ≥ ${L.bad}` : `≤ ${L.good}${L.unit} / ≤ ${L.bad}${L.unit}`);
+  document.getElementById("legend").innerHTML = `<span><span class="dot" style="background:${C.good}"></span>good (${L.name} ${desc.split(" / ")[0]})</span><span><span class="dot" style="background:${C.mid}"></span>fair (${desc.split(" / ")[1]})</span><span><span class="dot" style="background:${C.bad}"></span>poor</span><span>${pts.length.toLocaleString()} hidden stations</span>`;
+  document.getElementById("layercard").innerHTML = `<div class="what">${d.what}</div><div>${d.how}</div><div class="trust">Test: ${d.evidence.headline}. ${d.caveat}</div><div class="trust">Sources: ${d.attribution}</div>`;
+}
+function L_circle(lat, lon, col, html){ L.circleMarker([lat, lon], {radius:4, color:col, fillColor:col, fillOpacity:.8, weight:1}).bindPopup(html).addTo(group); }
+const bar = document.getElementById("layers");
+(async () => {
+  const ready = [];
+  for (const Ly of LAYERS){ if (await get(Ly.key)) ready.push(Ly); }
+  for (const Ly of ready){ const b = document.createElement("button"); b.textContent = Ly.label; b.dataset.k = Ly.key; b.onclick = () => show(Ly); bar.appendChild(b); }
+  if (ready.length) show(ready[0]);
+})();
+
+function table(el, head, rows){ el.innerHTML = "<tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>" + rows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join(""); }
+(async () => {
+  const loss = await get("network_losses_fr");
+  if (loss){
+    const ci = Object.fromEntries(loss.columns.map((c, i) => [c, i]));
+    const years = [...new Set(loss.rows.map(r => r[ci.year]))].sort().reverse();
+    const sel = document.getElementById("lossyear"); years.forEach(y => sel.add(new Option(y, y)));
+    const draw = () => { const y = +sel.value; const rr = loss.rows.filter(r => r[ci.year] === y).sort((a, b) => b[ci.loss_hm3] - a[ci.loss_hm3]);
+      table(document.getElementById("loss"), ["Departement", "Lost water (hm3)", "Services", "Filled services", "Share of loss filled", "Network (km)"],
+        rr.map(r => [r[ci.dept], fmt(r[ci.loss_hm3]), r[ci.services], r[ci.filled_services], fmt(r[ci.filled_share_of_loss]*100, 0) + " %", fmt(r[ci.network_km], 0)])); };
+    sel.onchange = draw; draw();
+  }
+  const res = await get("reservoir_fill_es_pilot");
+  if (res){
+    const ci = Object.fromEntries(res.columns.map((c, i) => [c, i]));
+    const names = [...new Set(res.rows.map(r => r[ci.name]))].sort();
+    const sel = document.getElementById("resname"); names.forEach(n => sel.add(new Option(n, n)));
+    const draw = () => table(document.getElementById("res"), ["Date", "Water area (ha)", "Percent full, satellite", "Percent full, measured"],
+      res.rows.filter(r => r[ci.name] === sel.value).map(r => [r[ci.date], fmt(r[ci.area_ha], 0), fmt(r[ci.full_est_pct], 0), fmt(r[ci.full_measured_pct], 0)]));
+    sel.onchange = draw; draw();
+  }
+  const rc = await get("recharge_mx");
+  if (rc){ const ci = Object.fromEntries(rc.columns.map((c, i) => [c, i]));
+    table(document.getElementById("rech"), ["State", "Emulated (hm3/yr)", "Official decree (hm3/yr)"], rc.rows.sort((a, b) => b[ci.R_official_hm3] - a[ci.R_official_hm3]).map(r => [r[ci.state], fmt(r[ci.rc_const_hm3], 0), fmt(r[ci.R_official_hm3], 0)])); }
+  const ps = await get("public_supply_groundwater_us_states");
+  if (ps){ const ci = Object.fromEntries(ps.columns.map((c, i) => [c, i]));
+    const yrs = [2015, 2020, 2021, 2023, 2025]; const st = {};
+    ps.rows.forEach(r => { (st[r[ci.state]] ??= {})[r[ci.year]] = r[ci.value_hm3]; });
+    table(document.getElementById("ps"), ["State", ...yrs], Object.keys(st).sort().map(s => [s, ...yrs.map(y => fmt(st[s][y], 0))])); }
+  const idx = await (await fetch(A + "index.json")).json();
+  document.getElementById("cards").innerHTML = Object.values(idx.files).map(f => `<div class="card"><div class="what">${f.what}</div><div class="trust">Test: ${f.trust}</div><div class="trust"><a href="${f.file}">${f.file.split("/").pop()}</a></div></div>`).join("");
+})();
+</script>
+</html>

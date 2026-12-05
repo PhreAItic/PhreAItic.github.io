@@ -1962,5 +1962,10 @@
   "live_record": "https://phreaitic.github.io/api/v1/live_record.json",
   "performance_page": "https://phreaitic.github.io/trust_page.html"
  },
- "coverage_status": "which countries have which data, and why some do not: the performance page (trust_page.html) lists every country with its state"
+ "coverage_status": "which countries have which data, and why some do not: the performance page (trust_page.html) lists every country with its state",
+ "estimates_where_nothing_is_measured": {
+  "index": "https://phreaitic.github.io/api/v1/estimates/index.json",
+  "page": "https://phreaitic.github.io/estimates.html",
+  "meaning": "values emulated where no station, meter or report exists, each with the leave-one-out test that says how far to trust it"
+ }
 }
