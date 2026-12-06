@@ -699,30 +699,31 @@ same drainage level, the 100 m terrain adds noise. Far from wells depth below gr
 0.71 m vs 0.89 m. Production rule: L2 when another well is within 2 km, L4 beyond.
 
 <a id="water-temperature"></a>
-# Missing-data item 9: weekly water temperature where there is no sensor (2026-12-05)
+# Missing-data item 9: weekly water temperature where there is no sensor (2026-12-06)
 
 4620 temperature series (4587 with another station within 150 km), weekly 2010-2025, hidden one at a time.
 
-| method                           |   stations |   rmse_median_C |   within_1.5C |   nse_median |   abs_bias_median |
-|:---------------------------------|-----------:|----------------:|--------------:|-------------:|------------------:|
-| nearest station                  |       4580 |           1.591 |         0.474 |        0.887 |             0.574 |
-| 5-station blend                  |       4585 |           1.503 |         0.499 |        0.906 |             0.516 |
-| learned (donors + heat + season) |       4587 |           1.567 |         0.468 |        0.901 |             0.597 |
+| method                                                      |   stations |   rmse_median_C |   within_1.5C |   nse_median |   abs_bias_median |
+|:------------------------------------------------------------|-----------:|----------------:|--------------:|-------------:|------------------:|
+| nearest station                                             |       4580 |           1.685 |         0.444 |        0.876 |             0.649 |
+| 5-station blend                                             |       4585 |           1.582 |         0.469 |        0.896 |             0.567 |
+| learned (donors + heat + season)                            |       4587 |           1.617 |         0.446 |        0.895 |             0.618 |
+| 5-station blend + monthly lapse rate x elevation difference |       4585 |           1.535 |         0.487 |        0.903 |             0.521 |
 
 ## By distance to the nearest other station
 
-| km        |   stations |   rmse_T2 |   rmse_T3 |   nse_T3 |
-|:----------|-----------:|----------:|----------:|---------:|
-| < 10 km   |       2374 |     1.349 |     1.442 |    0.901 |
-| 10-25 km  |       1181 |     1.714 |     1.741 |    0.894 |
-| 25-50 km  |        510 |     2.043 |     2.033 |    0.873 |
-| 50-150 km |        246 |     2.144 |     2.199 |    0.86  |
+| km        |   stations |   rmse_T2 |   rmse_T3 |   rmse_T4 |   nse_T4 |
+|:----------|-----------:|----------:|----------:|----------:|---------:|
+| < 10 km   |       2525 |     1.353 |     1.435 |     1.339 |    0.911 |
+| 10-25 km  |       1262 |     1.688 |     1.733 |     1.621 |    0.897 |
+| 25-50 km  |        540 |     1.991 |     1.988 |     1.889 |    0.886 |
+| 50-150 km |        260 |     2.108 |     2.143 |     1.941 |    0.889 |
 
-Verdict: where no sensor exists, weekly water temperature is given within a median RMSE of 1.5 C (NSE 0.91) from the other
-stations: 1.35 C with a station within 10 km, 1.7 C at 10-25 km, 2.0-2.1 C beyond. The plain 5-station blend is as good as the
-learned model with a heat proxy (monthly PET is too coarse to add anything; daily air temperature would be the next lever). Uses:
-cooling-water limits of power plants and industry, fish-kill risk, permit conditions. Sources: the forecast networks' own
-temperature series (licences as listed per network).
+Lapse rate fitted on the other folds (degrees C per km of elevation difference, January to December): -2.0, -2.5, -3.7, -4.6, -5.2, -5.4, -5.4, -5.5, -5.2, -4.6, -3.5, -2.4.
+Donors at the same place (< 50 m: one site in two feeds) are never used (2026-12-06). Elevation: Copernicus DEM GLO-90.
+
+
+Verdict (2026-12-06): the lapse-rate correction (T4) is the method: 1.535 C against 1.582 C for the plain blend, the gain growing with distance (1.94 vs 2.11 C beyond 50 km). The first run's 1.50 C (2026-12-05) used co-located duplicate sensors as donors.
 
 <a id="snow-water"></a>
 # Missing-data item 12: snow water equivalent where there is no station (SNOTEL, 2026-12-05)

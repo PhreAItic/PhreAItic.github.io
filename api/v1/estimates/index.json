@@ -34,7 +34,7 @@
   "water_temperature_ungauged": {
    "file": "https://phreaitic.github.io/api/v1/estimates/water_temperature_ungauged.json",
    "what": "weekly water temperature where there is no sensor: how well it is rebuilt, tested at 4,587 stations of the project's temperature networks each hidden in turn",
-   "trust": "median RMSE 1.5 C (1.35 C with a station within 10 km), NSE 0.91"
+   "trust": "median RMSE 1.54 C (1.34 C with a station within 10 km, 1.94 C beyond 50 km), NSE 0.90"
   },
   "snow_water_ungauged_us": {
    "file": "https://phreaitic.github.io/api/v1/estimates/snow_water_ungauged_us.json",
