@@ -60,8 +60,67 @@ layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = 
 | 10-25 km |       6259 |   0.689 |      0.012 |             7.984 |
 | 25-50 km |       1867 |   0.635 |      0.018 |             9     |
 
+## Water temperature, 1 month ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|       2365 |   0.727 |                    0.68 |       0.01 |             7.239 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |        740 |   0.734 |      0.001 |             7.311 |
+| 5-10 km  |        546 |   0.766 |      0.007 |             6.098 |
+| 10-25 km |        704 |   0.714 |      0.018 |             7.482 |
+| 25-50 km |        375 |   0.68  |      0.016 |             8.242 |
+
+## Water temperature, 3 months ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|       2552 |   0.732 |                   0.732 |      0.011 |             6.775 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |        781 |   0.761 |      0.01  |             6.519 |
+| 5-10 km  |        544 |   0.744 |      0     |             5.771 |
+| 10-25 km |        794 |   0.749 |      0.02  |             7     |
+| 25-50 km |        433 |   0.633 |      0.009 |             8     |
+
+## Snow, 1 month ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|       3466 |   0.754 |                   0.485 |      0.002 |             5.913 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |        460 |   0.77  |      0     |             6.213 |
+| 5-10 km  |        785 |   0.75  |      0.001 |             5.789 |
+| 10-25 km |       1525 |   0.746 |      0.002 |             6.078 |
+| 25-50 km |        696 |   0.769 |      0.006 |             5.715 |
+
+## Snow, 3 months ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|       4422 |   0.893 |                    0.88 |          0 |                 1 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |       1875 |   0.968 |          0 |             0.383 |
+| 5-10 km  |        657 |   0.808 |          0 |             1.415 |
+| 10-25 km |       1240 |   0.835 |          0 |             1.504 |
+| 25-50 km |        650 |   0.872 |          0 |             1.3   |
+
 Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (groundwater) / 25 km (rivers) of a skilful station: api/v1/outlook/.
 
+## Verdict (2026-12-06, temperature and snow added)
+
+- Snow at 1 month carries between stations: same tercile 75 % against 49 % for always-normal; at 3 months the outlook is mostly
+  "no snow" and the blend adds nothing (89 % vs 88 %).
+- Water temperature: 73 % vs 68 % at 1 month, nothing at 3 months.
+- Published: groundwater and rivers (1 and 3 months), temperature and snow (1 month). Files for every layer and horizon are in
+  api/v1/outlook/ with their test.
 
 <a id="groundwater-depth-world"></a>
 # Ungauged groundwater, stage G3: depth to groundwater with no well, every country with absolute well levels (2026-12-06)
@@ -351,6 +410,34 @@ With / without a close nested gauge:
 | False          |     2689 |    0.658 |    0.658 |    0.671 |
 | True           |     2848 |    0.777 |    0.812 |    0.879 |
 
+## CA
+
+1,429 gauges (1,180 with another gauge on the same river).
+
+| method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
+|:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
+| M1 nearest gauge x area                 |     1429 |        0.562 |     0.556 |        0.55  |            0.482 |             0.203 |                0.551 |
+| M2 nested gauge x area                  |     1429 |        0.487 |     0.487 |        0.487 |            0.45  |             0.204 |                0.557 |
+| M3 5-gauge specific flow                |     1429 |        0.605 |     0.605 |        0.647 |            0.592 |             0.19  |                0.503 |
+| M5 nested x 5-gauge blend               |     1429 |        0.566 |     0.564 |        0.622 |            0.602 |             0.189 |                0.517 |
+| M6 close nested (<200 km, x3) x 5-gauge |     1429 |        0.615 |     0.625 |        0.665 |            0.616 |             0.182 |                0.481 |
+
+By distance to the nearest other gauge:
+
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|---------:|
+| < 10 km  |      393 |    0.694 |    0.694 |    0.741 |
+| 10-20 km |      379 |    0.634 |    0.64  |    0.704 |
+| 20-40 km |      373 |    0.579 |    0.605 |    0.669 |
+| > 40 km  |      284 |    0.523 |    0.529 |    0.503 |
+
+With / without a close nested gauge:
+
+| close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------------|---------:|---------:|---------:|---------:|
+| False          |     1025 |    0.564 |    0.564 |    0.606 |
+| True           |      404 |    0.707 |    0.745 |    0.809 |
+
 ## Verdict (2026-12-06)
 
 - The French method carries to the US (5,537 gauges) and Great Britain (579): median NSE 0.75-0.78 at a point with no gauge.
@@ -359,6 +446,7 @@ With / without a close nested gauge:
   Britain ties (NSE 0.75); France KGE 0.742 -> 0.751, NSE 0.848 -> 0.844. M6 is the method for the US and Great Britain;
   France keeps M7 (geology-matched donors added, KGE 0.756, NSE 0.856).
 - With a close gauge on the same river: US KGE 0.81 (NSE 0.88), Great Britain 0.70 (0.81), France 0.81 (0.89).
+
 
 <a id="dynamics-world"></a>
 # Ungauged stage W1: a station's weekly behaviour rebuilt from its neighbours, every country held (2026-12-05)

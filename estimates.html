@@ -161,7 +161,7 @@ function table(el, head, rows){ el.innerHTML = "<tr>" + head.map(h => `<th>${h}<
 
 // outlook between stations
 (async () => {
-  const OL = [{k:"gw_h1", l:"Groundwater, 1 month"}, {k:"gw_h3", l:"Groundwater, 3 months"}, {k:"rivers_h1", l:"Rivers, 1 month"}, {k:"rivers_h3", l:"Rivers, 3 months"}];
+  const OL = [{k:"gw_h1", l:"Groundwater, 1 month"}, {k:"gw_h3", l:"Groundwater, 3 months"}, {k:"rivers_h1", l:"Rivers, 1 month"}, {k:"rivers_h3", l:"Rivers, 3 months"}, {k:"temp_h1", l:"Water temperature, 1 month"}, {k:"snow_h1", l:"Snow, 1 month"}];
   const om = L.map("omap", {worldCopyJump:true, preferCanvas:true}).setView([48, 5], 4);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(om);
   const og = L.layerGroup().addTo(om), oc = {};
