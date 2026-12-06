@@ -15,7 +15,7 @@
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
    "cells": 18649,
-   "stations": 20715
+   "stations": 20714
   },
   "rivers_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h3.json",
