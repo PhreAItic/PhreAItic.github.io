@@ -445,7 +445,8 @@ With / without a close nested gauge:
   (M6). US KGE 0.713 -> 0.735, NSE 0.754 -> 0.783 (the old rule took gauges 1,000+ km down the Mississippi as nested); Great
   Britain ties (NSE 0.75); France KGE 0.742 -> 0.751, NSE 0.848 -> 0.844. M6 is the method for the US and Great Britain;
   France keeps M7 (geology-matched donors added, KGE 0.756, NSE 0.856).
-- With a close gauge on the same river: US KGE 0.81 (NSE 0.88), Great Britain 0.70 (0.81), France 0.81 (0.89).
+- With a close gauge on the same river: US KGE 0.81 (NSE 0.88), Great Britain 0.70 (0.81), France 0.81 (0.89), Canada 0.75 (0.81).
+- Canada (1,429 gauges, sparser): M6 best again, KGE 0.62, NSE 0.67 (M3 0.61 / 0.65).
 
 
 <a id="dynamics-world"></a>
