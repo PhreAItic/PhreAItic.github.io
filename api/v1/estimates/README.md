@@ -329,7 +329,7 @@ production method (nested gauge x 5-gauge specific flow). KGE / NSE: 1 = perfect
 
 ## FR
 
-1,259 gauges (1,042 with another gauge on the same river).
+1,259 gauges (1,042 with another gauge on the same river). Low-flow weeks (M6): 71% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.82.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
@@ -341,12 +341,12 @@ production method (nested gauge x 5-gauge specific flow). KGE / NSE: 1 = perfect
 
 By distance to the nearest other gauge:
 
-| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
-|:---------|---------:|---------:|---------:|---------:|
-| < 10 km  |      739 |    0.751 |    0.766 |    0.858 |
-| 10-20 km |      457 |    0.721 |    0.735 |    0.833 |
-| 20-40 km |       59 |    0.626 |    0.631 |    0.711 |
-| > 40 km  |        2 |   -2.285 |   -2.285 |  -13.553 |
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
+|:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
+| < 10 km  |      739 |    0.751 |    0.766 |    0.858 |          0.721 |        0.833 |
+| 10-20 km |      457 |    0.721 |    0.735 |    0.833 |          0.705 |        0.805 |
+| 20-40 km |       59 |    0.626 |    0.631 |    0.711 |          0.644 |        0.737 |
+| > 40 km  |        2 |   -2.285 |   -2.285 |  -13.553 |          0.608 |        0.644 |
 
 With / without a close nested gauge:
 
@@ -357,7 +357,7 @@ With / without a close nested gauge:
 
 ## GB
 
-579 gauges (467 with another gauge on the same river).
+579 gauges (467 with another gauge on the same river). Low-flow weeks (M6): 66% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.74.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
@@ -369,11 +369,11 @@ With / without a close nested gauge:
 
 By distance to the nearest other gauge:
 
-| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
-|:---------|---------:|---------:|---------:|---------:|
-| < 10 km  |      461 |    0.651 |    0.643 |    0.752 |
-| 10-20 km |      114 |    0.646 |    0.65  |    0.75  |
-| 20-40 km |        4 |    0.442 |    0.442 |    0.49  |
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
+|:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
+| < 10 km  |      461 |    0.651 |    0.643 |    0.752 |          0.664 |        0.747 |
+| 10-20 km |      114 |    0.646 |    0.65  |    0.75  |          0.656 |        0.751 |
+| 20-40 km |        4 |    0.442 |    0.442 |    0.49  |          0.484 |        0.501 |
 
 With / without a close nested gauge:
 
@@ -384,7 +384,7 @@ With / without a close nested gauge:
 
 ## US
 
-5,537 gauges (5,121 with another gauge on the same river).
+5,537 gauges (5,121 with another gauge on the same river). Low-flow weeks (M6): 64% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.79.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
@@ -396,12 +396,12 @@ With / without a close nested gauge:
 
 By distance to the nearest other gauge:
 
-| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
-|:---------|---------:|---------:|---------:|---------:|
-| < 10 km  |     2284 |    0.755 |    0.771 |    0.826 |
-| 10-20 km |     1790 |    0.738 |    0.751 |    0.795 |
-| 20-40 km |     1177 |    0.657 |    0.683 |    0.712 |
-| > 40 km  |      282 |    0.444 |    0.479 |    0.426 |
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
+|:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
+| < 10 km  |     2284 |    0.755 |    0.771 |    0.826 |          0.664 |        0.811 |
+| 10-20 km |     1790 |    0.738 |    0.751 |    0.795 |          0.664 |        0.803 |
+| 20-40 km |     1177 |    0.657 |    0.683 |    0.712 |          0.611 |        0.765 |
+| > 40 km  |      282 |    0.444 |    0.479 |    0.426 |          0.519 |        0.653 |
 
 With / without a close nested gauge:
 
@@ -412,7 +412,7 @@ With / without a close nested gauge:
 
 ## CA
 
-1,429 gauges (1,180 with another gauge on the same river).
+1,429 gauges (1,180 with another gauge on the same river). Low-flow weeks (M6): 57% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.65.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
@@ -424,12 +424,12 @@ With / without a close nested gauge:
 
 By distance to the nearest other gauge:
 
-| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
-|:---------|---------:|---------:|---------:|---------:|
-| < 10 km  |      393 |    0.694 |    0.694 |    0.741 |
-| 10-20 km |      379 |    0.634 |    0.64  |    0.704 |
-| 20-40 km |      373 |    0.579 |    0.605 |    0.669 |
-| > 40 km  |      284 |    0.523 |    0.529 |    0.503 |
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
+|:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
+| < 10 km  |      393 |    0.694 |    0.694 |    0.741 |          0.62  |        0.715 |
+| 10-20 km |      379 |    0.634 |    0.64  |    0.704 |          0.598 |        0.672 |
+| 20-40 km |      373 |    0.579 |    0.605 |    0.669 |          0.571 |        0.656 |
+| > 40 km  |      284 |    0.523 |    0.529 |    0.503 |          0.519 |        0.534 |
 
 With / without a close nested gauge:
 

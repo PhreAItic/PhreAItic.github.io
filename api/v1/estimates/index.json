@@ -9,17 +9,17 @@
   "river_flow_ungauged_us": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_flow_ungauged_us.json",
    "what": "weekly river flow (m3/s) at a river point with no gauge, United States: how well it is rebuilt, tested at 5,537 gauges each hidden in turn",
-   "trust": "median KGE 0.73, NSE 0.78; KGE 0.81 with a gauge on the same river; low flows off by a median 44%"
+   "trust": "median KGE 0.73, NSE 0.78; KGE 0.81 with a gauge on the same river; low flows off by a median 44%; 64% of the driest 10 % of weeks flagged, dry weeks per year r 0.79"
   },
   "river_flow_ungauged_gb": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_flow_ungauged_gb.json",
    "what": "weekly river flow (m3/s) at a river point with no gauge, Great Britain: how well it is rebuilt, tested at 579 gauges each hidden in turn",
-   "trust": "median KGE 0.64, NSE 0.75; KGE 0.70 with a gauge on the same river; low flows off by a median 42%"
+   "trust": "median KGE 0.64, NSE 0.75; KGE 0.70 with a gauge on the same river; low flows off by a median 42%; 66% of the driest 10 % of weeks flagged, dry weeks per year r 0.74"
   },
   "river_flow_ungauged_ca": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_flow_ungauged_ca.json",
    "what": "weekly river flow (m3/s) at a river point with no gauge, Canada: how well it is rebuilt, tested at 1,429 gauges each hidden in turn",
-   "trust": "median KGE 0.62, NSE 0.67; KGE 0.75 with a gauge on the same river; low flows off by a median 48%"
+   "trust": "median KGE 0.62, NSE 0.67; KGE 0.75 with a gauge on the same river; low flows off by a median 48%; 57% of the driest 10 % of weeks flagged, dry weeks per year r 0.65"
   },
   "groundwater_depth_ungauged_world": {
    "file": "https://phreaitic.github.io/api/v1/estimates/groundwater_depth_ungauged_world.json",
