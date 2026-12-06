@@ -116,11 +116,10 @@ Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (ground
 
 ## Verdict (2026-12-06, temperature and snow added)
 
-- Snow at 1 month carries between stations: same tercile 75 % against 49 % for always-normal; at 3 months the outlook is mostly
-  "no snow" and the blend adds nothing (89 % vs 88 %).
+- Snow at 1 month carries between stations (75 % vs 49 % always-normal); at 3 months nothing (89 % vs 88 %).
 - Water temperature: 73 % vs 68 % at 1 month, nothing at 3 months.
-- Published: groundwater and rivers (1 and 3 months), temperature and snow (1 month). Files for every layer and horizon are in
-  api/v1/outlook/ with their test.
+- Published: groundwater and rivers (1 and 3 months), temperature and snow (1 month).
+
 
 <a id="groundwater-depth-world"></a>
 # Ungauged groundwater, stage G3: depth to groundwater with no well, every country with absolute well levels (2026-12-06)
@@ -296,27 +295,28 @@ each well hidden in turn.
 3,866 US wells (USGS, NGWMN, state networks) converted to depth below land surface, weekly 2006-2025; each hidden in turn.
 Median depth 9.5 m; median weekly-to-seasonal swing (sd) 0.70 m.
 
-| method                                            |   wells |   median_abs_err_m |   within_3m |   within_10m |
-|:--------------------------------------------------|--------:|-------------------:|------------:|-------------:|
-| national median depth                             |    3866 |              7.399 |       0.179 |        0.66  |
-| D1 nearest well                                   |    3866 |              6.856 |       0.318 |        0.597 |
-| D2 8-well inverse distance                        |    3866 |              6.579 |       0.312 |        0.629 |
-| D3 median within 25 km                            |    3866 |              6.395 |       0.316 |        0.642 |
-| D4 learned: neighbours + terrain (Copernicus DEM) |    3866 |              5.029 |       0.367 |        0.679 |
+| method                                                                           |   wells |   median_abs_err_m |   within_3m |   within_10m |
+|:---------------------------------------------------------------------------------|--------:|-------------------:|------------:|-------------:|
+| national median depth                                                            |    3866 |              7.399 |       0.179 |        0.66  |
+| D1 nearest well                                                                  |    3866 |              6.856 |       0.318 |        0.597 |
+| D2 8-well inverse distance                                                       |    3866 |              6.579 |       0.312 |        0.629 |
+| D3 median within 25 km                                                           |    3866 |              6.395 |       0.316 |        0.642 |
+| D4 learned: neighbours + terrain (Copernicus DEM)                                |    3866 |              5.029 |       0.367 |        0.679 |
+| D5 = D4 + fine terrain (GLO-30: height above the low within 500 m / 1 km, slope) |    3866 |              4.836 |       0.365 |        0.69  |
 
 ## By distance to the nearest other well
 
-| km       |   wells |   D2_median_err |   D3_median_err |   D4_median_err |   depth_median |
-|:---------|--------:|----------------:|----------------:|----------------:|---------------:|
-| < 1 km   |     283 |            2.38 |            3.52 |            3.52 |           7.12 |
-| 1-5 km   |     905 |            6.52 |            5.84 |            4.92 |          11.81 |
-| 5-20 km  |    1849 |            6.75 |            6.36 |            5.13 |           9.37 |
-| 20-50 km |     643 |            7.04 |            7.12 |            5.24 |           9.05 |
-| > 50 km  |     186 |           12    |           12    |            8.32 |          10.49 |
+| km       |   wells |   D2_median_err |   D3_median_err |   D4_median_err |   D5_median_err |   depth_median |
+|:---------|--------:|----------------:|----------------:|----------------:|----------------:|---------------:|
+| < 1 km   |     283 |            2.38 |            3.52 |            3.52 |            3.06 |           7.12 |
+| 1-5 km   |     905 |            6.52 |            5.84 |            4.92 |            5.15 |          11.81 |
+| 5-20 km  |    1849 |            6.75 |            6.36 |            5.13 |            4.76 |           9.37 |
+| 20-50 km |     643 |            7.04 |            7.12 |            5.24 |            5.18 |           9.05 |
+| > 50 km  |     186 |           12    |           12    |            8.32 |            9.07 |          10.49 |
 
 ## Verdict (2026-12-06)
 
-- Best: D4 learned: neighbours + terrain (Copernicus DEM) (folds by 5 km block; folds by well read 4.2 m: wells metres apart leaked through lat/lon). US wells are sparse (median 9.4 km to the next) and aquifers stacked, so the depth at a point is
+- Best: D5 = D4 + fine terrain (GLO-30: height above the low within 500 m / 1 km, slope) (folds by 5 km block; folds by well read 4.2 m: wells metres apart leaked through lat/lon). US wells are sparse (median 9.4 km to the next) and aquifers stacked, so the depth at a point is
   known to a few metres near wells and to tens of metres far from them; the weekly movement (W1/W2) is the sellable part away
   from wells. Pair a depth estimate with its distance class.
 
@@ -329,22 +329,22 @@ production method (nested gauge x 5-gauge specific flow). KGE / NSE: 1 = perfect
 
 ## FR
 
-1,259 gauges (1,042 with another gauge on the same river). Low-flow weeks (M6): 71% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.82.
+1,261 gauges (1,042 with another gauge on the same river). Low-flow weeks (M6): 71% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.82.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
-| M1 nearest gauge x area                 |     1259 |        0.683 |     0.699 |        0.76  |            0.684 |             0.195 |                0.492 |
-| M2 nested gauge x area                  |     1259 |        0.706 |     0.721 |        0.784 |            0.723 |             0.178 |                0.443 |
-| M3 5-gauge specific flow                |     1259 |        0.739 |     0.766 |        0.824 |            0.786 |             0.162 |                0.364 |
-| M5 nested x 5-gauge blend               |     1259 |        0.742 |     0.797 |        0.848 |            0.801 |             0.152 |                0.357 |
-| M6 close nested (<200 km, x3) x 5-gauge |     1259 |        0.751 |     0.799 |        0.844 |            0.801 |             0.152 |                0.349 |
+| M1 nearest gauge x area                 |     1261 |        0.683 |     0.698 |        0.76  |            0.682 |             0.195 |                0.492 |
+| M2 nested gauge x area                  |     1261 |        0.701 |     0.72  |        0.781 |            0.724 |             0.178 |                0.436 |
+| M3 5-gauge specific flow                |     1261 |        0.74  |     0.766 |        0.825 |            0.787 |             0.162 |                0.364 |
+| M5 nested x 5-gauge blend               |     1261 |        0.742 |     0.799 |        0.847 |            0.801 |             0.154 |                0.36  |
+| M6 close nested (<200 km, x3) x 5-gauge |     1261 |        0.751 |     0.799 |        0.844 |            0.802 |             0.151 |                0.347 |
 
 By distance to the nearest other gauge:
 
 | km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
 |:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
-| < 10 km  |      739 |    0.751 |    0.766 |    0.858 |          0.721 |        0.833 |
-| 10-20 km |      457 |    0.721 |    0.735 |    0.833 |          0.705 |        0.805 |
+| < 10 km  |      740 |    0.751 |    0.771 |    0.859 |          0.723 |        0.833 |
+| 10-20 km |      458 |    0.722 |    0.736 |    0.832 |          0.706 |        0.805 |
 | 20-40 km |       59 |    0.626 |    0.631 |    0.711 |          0.644 |        0.737 |
 | > 40 km  |        2 |   -2.285 |   -2.285 |  -13.553 |          0.608 |        0.644 |
 
@@ -352,91 +352,119 @@ With / without a close nested gauge:
 
 | close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
 |:---------------|---------:|---------:|---------:|---------:|
-| False          |      667 |    0.703 |    0.703 |    0.789 |
-| True           |      592 |    0.778 |    0.806 |    0.893 |
+| False          |      669 |    0.704 |    0.704 |    0.79  |
+| True           |      592 |    0.777 |    0.808 |    0.894 |
+
+Placed on the GloFAS network or not (unplaced gauges: 5-gauge estimate only):
+
+| placed   |   gauges |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|
+| False    |        2 |    0.776 |    0.826 |
+| True     |     1259 |    0.751 |    0.844 |
 
 ## GB
 
-579 gauges (467 with another gauge on the same river). Low-flow weeks (M6): 66% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.74.
+600 gauges (467 with another gauge on the same river). Low-flow weeks (M6): 66% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.74.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
-| M1 nearest gauge x area                 |      579 |        0.573 |     0.57  |        0.656 |            0.559 |             0.247 |                0.498 |
-| M2 nested gauge x area                  |      579 |        0.594 |     0.58  |        0.674 |            0.626 |             0.239 |                0.467 |
-| M3 5-gauge specific flow                |      579 |        0.647 |     0.653 |        0.743 |            0.698 |             0.203 |                0.435 |
-| M5 nested x 5-gauge blend               |      579 |        0.632 |     0.648 |        0.75  |            0.713 |             0.206 |                0.41  |
-| M6 close nested (<200 km, x3) x 5-gauge |      579 |        0.643 |     0.642 |        0.75  |            0.713 |             0.194 |                0.419 |
+| M1 nearest gauge x area                 |      600 |        0.559 |     0.553 |        0.633 |            0.532 |             0.252 |                0.508 |
+| M2 nested gauge x area                  |      600 |        0.583 |     0.567 |        0.657 |            0.6   |             0.241 |                0.472 |
+| M3 5-gauge specific flow                |      600 |        0.633 |     0.635 |        0.729 |            0.683 |             0.21  |                0.44  |
+| M5 nested x 5-gauge blend               |      600 |        0.623 |     0.632 |        0.744 |            0.689 |             0.212 |                0.415 |
+| M6 close nested (<200 km, x3) x 5-gauge |      600 |        0.627 |     0.625 |        0.738 |            0.692 |             0.204 |                0.433 |
 
 By distance to the nearest other gauge:
 
 | km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
 |:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
-| < 10 km  |      461 |    0.651 |    0.643 |    0.752 |          0.664 |        0.747 |
-| 10-20 km |      114 |    0.646 |    0.65  |    0.75  |          0.656 |        0.751 |
-| 20-40 km |        4 |    0.442 |    0.442 |    0.49  |          0.484 |        0.501 |
+| < 10 km  |      481 |    0.633 |    0.621 |    0.735 |          0.659 |        0.741 |
+| 10-20 km |      115 |    0.646 |    0.653 |    0.75  |          0.656 |        0.756 |
+| 20-40 km |        4 |    0.226 |    0.226 |   -0.51  |          0.609 |        0.65  |
 
 With / without a close nested gauge:
 
 | close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
 |:---------------|---------:|---------:|---------:|---------:|
-| False          |      314 |    0.588 |    0.588 |    0.65  |
+| False          |      335 |    0.536 |    0.536 |    0.618 |
 | True           |      265 |    0.688 |    0.701 |    0.812 |
+
+Placed on the GloFAS network or not (unplaced gauges: 5-gauge estimate only):
+
+| placed   |   gauges |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|
+| False    |       21 |   -0.106 |   -1.174 |
+| True     |      579 |    0.638 |    0.749 |
 
 ## US
 
-5,537 gauges (5,121 with another gauge on the same river). Low-flow weeks (M6): 64% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.79.
+5,836 gauges (5,121 with another gauge on the same river). Low-flow weeks (M6): 64% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.78.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
-| M1 nearest gauge x area                 |     5537 |        0.604 |     0.589 |        0.59  |            0.497 |             0.164 |                0.567 |
-| M2 nested gauge x area                  |     5537 |        0.629 |     0.606 |        0.645 |            0.58  |             0.143 |                0.486 |
-| M3 5-gauge specific flow                |     5537 |        0.713 |     0.72  |        0.754 |            0.691 |             0.127 |                0.467 |
-| M5 nested x 5-gauge blend               |     5537 |        0.688 |     0.68  |        0.75  |            0.686 |             0.132 |                0.467 |
-| M6 close nested (<200 km, x3) x 5-gauge |     5537 |        0.735 |     0.732 |        0.783 |            0.707 |             0.12  |                0.435 |
+| M1 nearest gauge x area                 |     5836 |        0.597 |     0.583 |        0.585 |            0.492 |             0.17  |                0.572 |
+| M2 nested gauge x area                  |     5836 |        0.624 |     0.603 |        0.639 |            0.572 |             0.148 |                0.493 |
+| M3 5-gauge specific flow                |     5836 |        0.707 |     0.711 |        0.747 |            0.678 |             0.134 |                0.481 |
+| M5 nested x 5-gauge blend               |     5836 |        0.682 |     0.674 |        0.742 |            0.676 |             0.137 |                0.477 |
+| M6 close nested (<200 km, x3) x 5-gauge |     5836 |        0.726 |     0.724 |        0.774 |            0.696 |             0.125 |                0.448 |
 
 By distance to the nearest other gauge:
 
 | km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
 |:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
-| < 10 km  |     2284 |    0.755 |    0.771 |    0.826 |          0.664 |        0.811 |
-| 10-20 km |     1790 |    0.738 |    0.751 |    0.795 |          0.664 |        0.803 |
-| 20-40 km |     1177 |    0.657 |    0.683 |    0.712 |          0.611 |        0.765 |
-| > 40 km  |      282 |    0.444 |    0.479 |    0.426 |          0.519 |        0.653 |
+| < 10 km  |     2586 |    0.739 |    0.755 |    0.808 |          0.649 |        0.79  |
+| 10-20 km |     1808 |    0.731 |    0.745 |    0.785 |          0.659 |        0.798 |
+| 20-40 km |     1160 |    0.655 |    0.682 |    0.711 |          0.611 |        0.765 |
+| > 40 km  |      278 |    0.424 |    0.471 |    0.406 |          0.519 |        0.653 |
 
 With / without a close nested gauge:
 
 | close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
 |:---------------|---------:|---------:|---------:|---------:|
-| False          |     2689 |    0.658 |    0.658 |    0.671 |
-| True           |     2848 |    0.777 |    0.812 |    0.879 |
+| False          |     2988 |    0.649 |    0.649 |    0.66  |
+| True           |     2848 |    0.776 |    0.811 |    0.878 |
+
+Placed on the GloFAS network or not (unplaced gauges: 5-gauge estimate only):
+
+| placed   |   gauges |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|
+| False    |      299 |    0.555 |    0.548 |
+| True     |     5537 |    0.737 |    0.783 |
 
 ## CA
 
-1,429 gauges (1,180 with another gauge on the same river). Low-flow weeks (M6): 57% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.65.
+1,484 gauges (1,180 with another gauge on the same river). Low-flow weeks (M6): 57% of a gauge's driest 10 % of weeks are flagged by the estimate; the share of dry weeks per year follows the gauge's with median r 0.64.
 
 | method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
 |:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
-| M1 nearest gauge x area                 |     1429 |        0.562 |     0.556 |        0.55  |            0.482 |             0.203 |                0.551 |
-| M2 nested gauge x area                  |     1429 |        0.487 |     0.487 |        0.487 |            0.45  |             0.204 |                0.557 |
-| M3 5-gauge specific flow                |     1429 |        0.605 |     0.605 |        0.647 |            0.592 |             0.19  |                0.503 |
-| M5 nested x 5-gauge blend               |     1429 |        0.566 |     0.564 |        0.622 |            0.602 |             0.189 |                0.517 |
-| M6 close nested (<200 km, x3) x 5-gauge |     1429 |        0.615 |     0.625 |        0.665 |            0.616 |             0.182 |                0.481 |
+| M1 nearest gauge x area                 |     1484 |        0.551 |     0.544 |        0.537 |            0.474 |             0.208 |                0.562 |
+| M2 nested gauge x area                  |     1484 |        0.478 |     0.485 |        0.485 |            0.447 |             0.205 |                0.564 |
+| M3 5-gauge specific flow                |     1484 |        0.602 |     0.603 |        0.643 |            0.596 |             0.193 |                0.501 |
+| M5 nested x 5-gauge blend               |     1484 |        0.566 |     0.564 |        0.618 |            0.603 |             0.191 |                0.514 |
+| M6 close nested (<200 km, x3) x 5-gauge |     1484 |        0.611 |     0.623 |        0.662 |            0.616 |             0.186 |                0.476 |
 
 By distance to the nearest other gauge:
 
 | km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |   low_week_hit |   dry_year_r |
 |:---------|---------:|---------:|---------:|---------:|---------------:|-------------:|
-| < 10 km  |      393 |    0.694 |    0.694 |    0.741 |          0.62  |        0.715 |
-| 10-20 km |      379 |    0.634 |    0.64  |    0.704 |          0.598 |        0.672 |
-| 20-40 km |      373 |    0.579 |    0.605 |    0.669 |          0.571 |        0.656 |
-| > 40 km  |      284 |    0.523 |    0.529 |    0.503 |          0.519 |        0.534 |
+| < 10 km  |      433 |    0.685 |    0.684 |    0.726 |          0.616 |        0.707 |
+| 10-20 km |      384 |    0.629 |    0.625 |    0.697 |          0.588 |        0.655 |
+| 20-40 km |      385 |    0.578 |    0.605 |    0.665 |          0.567 |        0.666 |
+| > 40 km  |      282 |    0.515 |    0.52  |    0.489 |          0.519 |        0.541 |
 
 With / without a close nested gauge:
 
 | close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
 |:---------------|---------:|---------:|---------:|---------:|
-| False          |     1025 |    0.564 |    0.564 |    0.606 |
+| False          |     1080 |    0.564 |    0.564 |    0.593 |
 | True           |      404 |    0.707 |    0.745 |    0.809 |
+
+Placed on the GloFAS network or not (unplaced gauges: 5-gauge estimate only):
+
+| placed   |   gauges |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|
+| False    |       55 |    0.509 |    0.416 |
+| True     |     1429 |    0.618 |    0.666 |
 
 ## Verdict (2026-12-06)
 
@@ -448,6 +476,9 @@ With / without a close nested gauge:
 - With a close gauge on the same river: US KGE 0.81 (NSE 0.88), Great Britain 0.70 (0.81), France 0.81 (0.89), Canada 0.75 (0.81).
 - Canada (1,429 gauges, sparser): M6 best again, KGE 0.62, NSE 0.67 (M3 0.61 / 0.65).
 
+- Gauges GloFAS cannot place (catchment area ratio outside 0.67-1.5) are kept with the 5-gauge estimate alone (2026-12-06): US +299
+  gauges (KGE 0.56), Canada +55 (0.51), France +2 (0.78), Great Britain +21 (KGE -0.11: their published areas do not match the river
+  cell, read them as unreliable).
 
 <a id="dynamics-world"></a>
 # Ungauged stage W1: a station's weekly behaviour rebuilt from its neighbours, every country held (2026-12-05)
