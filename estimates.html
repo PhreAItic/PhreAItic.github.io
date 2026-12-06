@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
-:root{--bg:#F6F4EE;--panel:#FFFFFF;--ink:#14232B;--soft:#4A5A62;--rule:#D8D2C6;--accent:#1C6E8C;--good:#1F6F9B;--mid:#8FA9B3;--bad:#C9602A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1A1F;--panel:#16252C;--ink:#E8EEF0;--soft:#A9BAC1;--rule:#2A3B43;--accent:#5BB3D6;--good:#5BB3D6;--mid:#5E7680;--bad:#E8935F}}
+:root{--bg:#F6F4EE;--panel:#FFFFFF;--ink:#14232B;--soft:#4A5A62;--rule:#D8D2C6;--accent:#1C6E8C;--good:#1F6F9B;--mid:#8FA9B3;--bad:#C9602A;--lo2:#C9602A;--lo1:#E3A57F;--nm:#C9C4B8;--hi1:#8DB8D2;--hi2:#1F6F9B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1A1F;--panel:#16252C;--ink:#E8EEF0;--soft:#A9BAC1;--rule:#2A3B43;--accent:#5BB3D6;--good:#5BB3D6;--mid:#5E7680;--bad:#E8935F;--lo2:#E8935F;--lo1:#9A5E3C;--nm:#4A5960;--hi1:#3C6F86;--hi2:#5BB3D6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header,main{max-width:1100px;margin:0 auto;padding:16px}
@@ -43,6 +43,13 @@ footer{max-width:1100px;margin:24px auto;padding:0 16px 32px;color:var(--soft);f
   <div id="map" role="img" aria-label="Map of test results for the chosen estimate"></div>
   <div class="legend" id="legend"></div>
   <div class="card" id="layercard"></div>
+
+  <h2>Outlook between stations</h2>
+  <p class="lead">Where the coming months sit in the local record, at places with no station: the percentile of the nearest skilful station forecasts, blended (0 = lowest on record, 100 = highest). Tested by hiding each station: see the card below the map.</p>
+  <div class="bar" id="olayers" role="group" aria-label="Outlook layer"></div>
+  <div id="omap" style="height:420px;border:1px solid var(--rule);border-radius:8px" role="img" aria-label="Map of the outlook percentile between stations"></div>
+  <div class="legend" id="olegend"></div>
+  <div class="card" id="ocard"></div>
 
   <h2>Water lost from French drinking-water networks</h2>
   <p class="lead">Per departement, with services that do not declare losses filled. Year: <select id="lossyear"></select></p>
@@ -147,6 +154,32 @@ function table(el, head, rows){ el.innerHTML = "<tr>" + head.map(h => `<th>${h}<
     table(document.getElementById("ps"), ["State", ...yrs], Object.keys(st).sort().map(s => [s, ...yrs.map(y => fmt(st[s][y], 0))])); }
   const idx = await (await fetch(A + "index.json")).json();
   document.getElementById("cards").innerHTML = Object.values(idx.files).map(f => `<div class="card"><div class="what">${f.what}</div><div class="trust">Test: ${f.trust}</div><div class="trust"><a href="${f.file}">${f.file.split("/").pop()}</a></div></div>`).join("");
+})();
+
+// outlook between stations
+(async () => {
+  const OL = [{k:"gw_h1", l:"Groundwater, 1 month"}, {k:"gw_h3", l:"Groundwater, 3 months"}, {k:"rivers_h1", l:"Rivers, 1 month"}, {k:"rivers_h3", l:"Rivers, 3 months"}];
+  const om = L.map("omap", {worldCopyJump:true, preferCanvas:true}).setView([48, 5], 4);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(om);
+  const og = L.layerGroup().addTo(om), oc = {};
+  const col = p => cs.getPropertyValue(p < 20 ? "--lo2" : p < 100/3 ? "--lo1" : p <= 200/3 ? "--nm" : p <= 80 ? "--hi1" : "--hi2").trim();
+  const bins = [["--lo2","below 20"],["--lo1","20-33"],["--nm","33-67 (normal)"],["--hi1","67-80"],["--hi2","above 80"]];
+  document.getElementById("olegend").innerHTML = bins.map(b => `<span><span class="dot" style="background:${cs.getPropertyValue(b[0]).trim()}"></span>${b[1]}</span>`).join("");
+  async function oshow(o){
+    document.querySelectorAll("#olayers button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === o.k));
+    if (!oc[o.k]){ const r = await fetch("api/v1/outlook/" + o.k + ".json"); oc[o.k] = r.ok ? await r.json() : null; }
+    const d = oc[o.k]; og.clearLayers();
+    if (!d){ document.getElementById("ocard").textContent = "Not published yet."; return; }
+    const h = d.cell_deg / 2;
+    for (const [la, lo, p, n, km] of d.rows)
+      L.rectangle([[la - h, lo - h], [la + h, lo + h]], {stroke:false, fillColor:col(p), fillOpacity:.75}).bindPopup(`percentile ${p}<br>${n} station${n > 1 ? "s" : ""}, nearest ${km} km`).addTo(og);
+    const t = d.test;
+    document.getElementById("ocard").innerHTML = `<div class="what">${d.rows.length.toLocaleString()} cells of ${d.cell_deg}°, within ${d.radius_km} km of a skilful station; forecast for ${d.target_dates.join(", ")}</div>` +
+      `<div class="trust">Test (each station hidden): the blend lands in the station's own tercile ${Math.round(t.tercile_agreement*100)}% of the time (always calling normal: ${Math.round(t.always_normal*100)}%); opposite calls ${Math.round(t.opposite_calls*1000)/10}%.</div><div class="trust">Sources: ${d.attribution}</div>`;
+  }
+  const ob = document.getElementById("olayers");
+  for (const o of OL){ const b = document.createElement("button"); b.textContent = o.l; b.dataset.k = o.k; b.onclick = () => oshow(o); ob.appendChild(b); }
+  oshow(OL[1]);
 })();
 </script>
 </html>

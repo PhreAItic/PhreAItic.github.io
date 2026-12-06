@@ -2,6 +2,67 @@
 
 Each section is the research report behind one file of this folder, as committed in the project's research log.
 
+<a id="outlook-grid"></a>
+# Ungauged stage W3: the outlook between stations (2026-12-06)
+
+Each skilful station forecast hidden; its percentile rebuilt from the skilful neighbours' percentiles (inverse distance, same
+layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = one dry, the other wet. Baseline: always normal.
+
+## Groundwater, 1 month ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|       9486 |    0.67 |                   0.303 |      0.024 |            10.395 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |       7544 |   0.676 |      0.021 |             9.807 |
+| 5-10 km  |        768 |   0.698 |      0.035 |            11.712 |
+| 10-25 km |        792 |   0.621 |      0.032 |            13.752 |
+| 25-50 km |        382 |   0.586 |      0.045 |            15.942 |
+
+## Groundwater, 3 months ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|      21172 |   0.653 |                   0.411 |      0.018 |             9.934 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |      17642 |   0.66  |      0.015 |             9.39  |
+| 5-10 km  |       1616 |   0.657 |      0.03  |            11.821 |
+| 10-25 km |       1401 |   0.594 |      0.032 |            14.228 |
+| 25-50 km |        513 |   0.532 |      0.053 |            14.325 |
+
+## Rivers and lakes, 1 month ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|      20364 |   0.619 |                   0.512 |      0.026 |            10.176 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |       8691 |   0.597 |      0.034 |            10.894 |
+| 5-10 km  |       4727 |   0.635 |      0.021 |             9.662 |
+| 10-25 km |       5499 |   0.645 |      0.016 |             9.499 |
+| 25-50 km |       1447 |   0.592 |      0.031 |            11.462 |
+
+## Rivers and lakes, 3 months ahead
+
+|   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
+|-----------:|--------:|------------------------:|-----------:|------------------:|
+|      22977 |    0.67 |                   0.664 |      0.018 |             8.732 |
+
+| km       |   stations |   agree |   opposite |   median_abs_diff |
+|:---------|-----------:|--------:|-----------:|------------------:|
+| < 5 km   |       9621 |   0.656 |      0.023 |             9.39  |
+| 5-10 km  |       5180 |   0.687 |      0.014 |             8.349 |
+| 10-25 km |       6301 |   0.688 |      0.012 |             7.973 |
+| 25-50 km |       1875 |   0.635 |      0.018 |             9     |
+
+Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (groundwater) / 25 km (rivers) of a skilful station: api/v1/outlook/.
+
+
 <a id="dynamics-world"></a>
 # Ungauged stage W1: a station's weekly behaviour rebuilt from its neighbours, every country held (2026-12-05)
 

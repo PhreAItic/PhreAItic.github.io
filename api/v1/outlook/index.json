@@ -1,0 +1,26 @@
+{
+ "generated": "2026-12-06",
+ "what": "the forecast percentile between stations: where the coming months sit in the local history (0 driest/lowest on record, 100 wettest/highest), blended from the skilful forecasts of the nearest stations",
+ "files": {
+  "gw_h1": {
+   "file": "https://phreaitic.github.io/api/v1/outlook/gw_h1.json",
+   "cells": 7242,
+   "stations": 9712
+  },
+  "gw_h3": {
+   "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
+   "cells": 12294,
+   "stations": 21422
+  },
+  "rivers_h1": {
+   "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
+   "cells": 19201,
+   "stations": 21084
+  },
+  "rivers_h3": {
+   "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h3.json",
+   "cells": 23725,
+   "stations": 23900
+  }
+ }
+}
