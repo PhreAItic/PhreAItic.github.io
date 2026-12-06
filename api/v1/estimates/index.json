@@ -16,6 +16,11 @@
    "what": "weekly river flow (m3/s) at a river point with no gauge, Great Britain: how well it is rebuilt, tested at 579 gauges each hidden in turn",
    "trust": "median KGE 0.64, NSE 0.75; KGE 0.70 with a gauge on the same river; low flows off by a median 42%"
   },
+  "groundwater_depth_ungauged_world": {
+   "file": "https://phreaitic.github.io/api/v1/estimates/groundwater_depth_ungauged_world.json",
+   "what": "depth to groundwater (m below ground) at a point with no well, 29 countries: how well it is rebuilt, tested at 28,269 wells each hidden in turn",
+   "trust": "median error 0.71 m (59% within 1 m) against 1.85 m from the nearest wells alone; Netherlands 0.40 m, Germany 1.6 m, France 3.8 m"
+  },
   "groundwater_level_ungauged_nl": {
    "file": "https://phreaitic.github.io/api/v1/estimates/groundwater_level_ungauged_nl.json",
    "what": "weekly groundwater level at a Dutch point with no well: how well it is rebuilt, tested at 14,835 BRO filters each hidden in turn (other filters of the same borehole never used)",

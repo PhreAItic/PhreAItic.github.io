@@ -12,55 +12,254 @@ layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = 
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|       7381 |   0.655 |                   0.305 |      0.028 |            10.948 |
+|       7380 |   0.656 |                   0.305 |      0.028 |            10.929 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       5452 |   0.659 |      0.025 |            10.217 |
-| 5-10 km  |        765 |   0.697 |      0.035 |            11.504 |
-| 10-25 km |        783 |   0.625 |      0.031 |            13.192 |
-| 25-50 km |        381 |   0.58  |      0.045 |            16.149 |
+| < 5 km   |       5452 |   0.66  |      0.025 |            10.21  |
+| 5-10 km  |        765 |   0.697 |      0.035 |            11.614 |
+| 10-25 km |        782 |   0.624 |      0.031 |            13.184 |
+| 25-50 km |        381 |   0.583 |      0.045 |            16.149 |
 
 ## Groundwater, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      20768 |   0.652 |                   0.412 |      0.018 |             9.929 |
+|      20695 |   0.653 |                   0.412 |      0.017 |             9.901 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |      17277 |   0.659 |      0.015 |             9.412 |
-| 5-10 km  |       1585 |   0.662 |      0.028 |            11.678 |
-| 10-25 km |       1396 |   0.6   |      0.032 |            14     |
-| 25-50 km |        510 |   0.527 |      0.055 |            14.146 |
+| < 5 km   |      17236 |   0.66  |      0.015 |             9.411 |
+| 5-10 km  |       1584 |   0.657 |      0.028 |            11.763 |
+| 10-25 km |       1377 |   0.603 |      0.031 |            13.986 |
+| 25-50 km |        498 |   0.534 |      0.046 |            14     |
 
 ## Rivers and lakes, 1 month ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      20017 |    0.62 |                   0.514 |      0.025 |            10.121 |
+|      19921 |   0.621 |                   0.513 |      0.025 |            10.109 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       8633 |   0.597 |      0.034 |            10.898 |
-| 5-10 km  |       4656 |   0.637 |      0.018 |             9.593 |
-| 10-25 km |       5351 |   0.646 |      0.016 |             9.48  |
-| 25-50 km |       1377 |   0.604 |      0.029 |            11.059 |
+| < 5 km   |       8572 |   0.598 |      0.034 |            10.888 |
+| 5-10 km  |       4633 |   0.638 |      0.018 |             9.566 |
+| 10-25 km |       5341 |   0.646 |      0.016 |             9.48  |
+| 25-50 km |       1375 |   0.604 |      0.029 |            11.033 |
 
 ## Rivers and lakes, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      22883 |   0.671 |                   0.664 |      0.018 |             8.733 |
+|      22792 |   0.671 |                   0.664 |      0.017 |             8.736 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       9583 |   0.657 |      0.023 |             9.382 |
-| 5-10 km  |       5157 |   0.687 |      0.014 |             8.338 |
-| 10-25 km |       6274 |   0.689 |      0.012 |             7.988 |
-| 25-50 km |       1869 |   0.633 |      0.018 |             9     |
+| < 5 km   |       9524 |   0.657 |      0.023 |             9.382 |
+| 5-10 km  |       5142 |   0.688 |      0.014 |             8.325 |
+| 10-25 km |       6259 |   0.689 |      0.012 |             7.984 |
+| 25-50 km |       1867 |   0.635 |      0.018 |             9     |
 
 Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (groundwater) / 25 km (rivers) of a skilful station: api/v1/outlook/.
+
+
+<a id="groundwater-depth-world"></a>
+# Ungauged groundwater, stage G3: depth to groundwater with no well, every country with absolute well levels (2026-12-06)
+
+28,269 wells in 29 countries (networks whose levels track the Copernicus DEM, r >= 0.9); depth = DEM - level;
+each well hidden in turn.
+
+| method                           |   wells |   median_abs_err_m |   within_1m |   within_3m |
+|:---------------------------------|--------:|-------------------:|------------:|------------:|
+| country median depth             |   28269 |              2.326 |       0.26  |       0.587 |
+| D2 8-well inverse distance       |   28269 |              1.846 |       0.334 |       0.627 |
+| D3 median within 25 km           |   28269 |              1.866 |       0.322 |       0.631 |
+| D4 learned: neighbours + terrain |   28269 |              0.715 |       0.586 |       0.801 |
+
+## By country (>= 30 wells)
+
+| cc   |   wells |   depth_median |   base_err |   D2_err |   D4_err |   D4_within_1m |
+|:-----|--------:|---------------:|-----------:|---------:|---------:|---------------:|
+| NL   |   15960 |           2.76 |       1.45 |     1.11 |     0.4  |           0.8  |
+| DE   |    6613 |           8    |       5.4  |     3.92 |     1.63 |           0.37 |
+| CZ   |     810 |           2.64 |       1.34 |     1.56 |     1.02 |           0.49 |
+| AU   |     646 |           9.65 |       6.22 |     6.63 |     3.47 |           0.19 |
+| NZ   |     624 |           5.51 |       3.61 |     3.36 |     2.81 |           0.19 |
+| KR   |     559 |           5.53 |       2.87 |     4.22 |     2.99 |           0.21 |
+| FR   |     517 |          11.7  |       8.57 |     7.53 |     3.82 |           0.19 |
+| BE   |     439 |           8.64 |       7.83 |     6.78 |     3.57 |           0.16 |
+| GB   |     298 |          10.21 |       7.28 |     5.78 |     3.34 |           0.16 |
+| SE   |     285 |           7.51 |       4.15 |     4.92 |     2.81 |           0.2  |
+| CA   |     256 |           5.92 |       4.13 |     5.07 |     3.93 |           0.16 |
+| PT   |     184 |          18.5  |      12.89 |     7.77 |     4.99 |           0.15 |
+| ZA   |     182 |           8.96 |       6.79 |     7.14 |     5.07 |           0.13 |
+| IE   |     150 |           6.19 |       4.43 |     5.35 |     4.84 |           0.12 |
+| ES   |     144 |          50.44 |      36.09 |    31.4  |    27.21 |           0.05 |
+| LV   |     132 |           4.8  |       3.47 |     3.39 |     1.56 |           0.33 |
+| EE   |     119 |           7.48 |       4.63 |     5.83 |     2.94 |           0.23 |
+| DK   |     101 |           5.28 |       3.97 |     3.09 |     3.16 |           0.23 |
+| SI   |      79 |           5.43 |       3.57 |     3.61 |     2.05 |           0.35 |
+| PL   |      63 |           3.27 |       1.63 |     1.66 |     0.95 |           0.52 |
+| HR   |      42 |           3.88 |       2.18 |     1.49 |     1.18 |           0.36 |
+| FI   |      35 |           7    |       4.08 |     4.26 |     2.77 |           0.14 |
+
+## By distance to the nearest other well
+
+| km      |   wells |   D2_err |   D4_err |
+|:--------|--------:|---------:|---------:|
+| < 1 km  |   17318 |     1.24 |     0.46 |
+| 1-2 km  |    4039 |     2.73 |     1.1  |
+| 2-5 km  |    3938 |     3.95 |     1.71 |
+| 5-20 km |    2538 |     5.75 |     3.11 |
+| > 20 km |     436 |     6.29 |     4.34 |
+
+## Networks tested for absolute levels
+
+| network   |   r_level_vs_dem |   median_depth |   wells | absolute   |
+|:----------|-----------------:|---------------:|--------:|:-----------|
+| AKG       |            0.004 |           10.6 |      44 | False      |
+| BBG       |            0.944 |            8.2 |    1870 | True       |
+| BC        |            0.236 |           74.4 |      68 | False      |
+| BCG       |           -0.067 |          135.7 |     187 | False      |
+| BER       |            0.471 |           10.9 |     870 | False      |
+| BOM       |            0.015 |          115.7 |    1403 | False      |
+| BOMX      |            0.069 |          151.6 |      39 | False      |
+| BPG       |            0.159 |           13.1 |      52 | False      |
+| BROGLD    |            0.901 |            2.6 |    6889 | True       |
+| BROGLD2   |            0.951 |            2.7 |    3928 | True       |
+| BROGLD3   |            0.948 |            2.8 |    4005 | True       |
+| BS        |            0.871 |           14.5 |      69 | False      |
+| CADWR     |            0.055 |           45.8 |     181 | False      |
+| CADWR2    |           -0.625 |           28.9 |      15 | False      |
+| CADWR2X   |            0.235 |           38.6 |      47 | False      |
+| CADWRP    |           -0.268 |           74.5 |     192 | False      |
+| CADWRPX   |            0.133 |           58.4 |      91 | False      |
+| CADWRX    |            0.221 |           18.2 |      75 | False      |
+| CHG       |           -0.407 |          703   |     406 | False      |
+| CHJ       |            0.985 |           51.7 |     143 | True       |
+| CZ        |            0.995 |            2.8 |     448 | True       |
+| DE        |            0.995 |           12.3 |     102 | True       |
+| DK        |            0.835 |           11.4 |     215 | False      |
+| EAA       |            0.829 |           55.8 |      44 | False      |
+| FRDG      |            0.967 |           21   |     126 | True       |
+| FRG       |            0.975 |            9.4 |     406 | True       |
+| GB        |            0.044 |           12.8 |    1106 | False      |
+| GBGL      |            0.931 |           11.3 |     260 | True       |
+| GBX       |            0.878 |           13.3 |     425 | False      |
+| GFG       |            0.48  |            5.4 |      16 | False      |
+| GGMN_AT   |            0.02  |            5.3 |      96 | False      |
+| GGMN_AUM  |            0.958 |            9.6 |     648 | True       |
+| GGMN_BE   |            0.962 |            9.5 |     419 | True       |
+| GGMN_BEM  |            0.761 |            9.5 |     251 | False      |
+| GGMN_BR   |            0.157 |          472.7 |      26 | False      |
+| GGMN_CRM  |            0.688 |            9.9 |      68 | False      |
+| GGMN_CU   |            0.486 |            9.7 |     259 | False      |
+| GGMN_CZ   |            1     |            2.4 |     369 | True       |
+| GGMN_DE   |            0.989 |            4.3 |     161 | True       |
+| GGMN_DEM  |            0.959 |            9.9 |     698 | True       |
+| GGMN_DK   |            0.978 |            5.2 |     102 | True       |
+| GGMN_DKM  |            0.816 |           14.5 |      20 | False      |
+| GGMN_EE   |            0.929 |            7.5 |     123 | True       |
+| GGMN_FI   |            0.993 |            6.2 |      37 | True       |
+| GGMN_GBM  |            0.881 |            9   |     102 | False      |
+| GGMN_HR   |            0.988 |            3.9 |      43 | True       |
+| GGMN_IE   |            0.972 |            6.2 |      72 | True       |
+| GGMN_JM   |            0.104 |           20.5 |     148 | False      |
+| GGMN_KR   |            0.996 |            5.3 |     246 | True       |
+| GGMN_KRM  |            0.988 |            5.5 |     323 | True       |
+| GGMN_LV   |            0.974 |            4.8 |     132 | True       |
+| GGMN_NL1  |            0.725 |            2   |    1155 | False      |
+| GGMN_NL2  |            0.895 |            2.7 |    1161 | False      |
+| GGMN_NL3  |            0.88  |            2.7 |    1157 | False      |
+| GGMN_NL4  |            0.957 |            4   |    1159 | True       |
+| GGMN_NLM  |            0.925 |            3.3 |     330 | True       |
+| GGMN_NZ   |            0.94  |            3.3 |     114 | True       |
+| GGMN_NZM  |            0.988 |            5.6 |     445 | True       |
+| GGMN_PT   |            0.906 |           21.4 |     122 | True       |
+| GGMN_PTM  |            0.995 |            9.7 |      66 | True       |
+| GGMN_SE   |            0.992 |            7.7 |      28 | True       |
+| GGMN_SI   |            0.994 |            5.6 |      80 | True       |
+| GGMN_SK   |            1     |            3.1 |      21 | True       |
+| GGMN_ZA   |            0.999 |            8.9 |     183 | True       |
+| HH        |            0.669 |            7.2 |      39 | False      |
+| IDWR      |           -0.191 |         1056   |      58 | False      |
+| IDWRX     |            0.049 |         1368.8 |     138 | False      |
+| IEE       |            0.97  |            6.2 |      78 | True       |
+| INKA      |           -0.31  |          639.7 |     744 | False      |
+| INTG      |            0.07  |          369.8 |     993 | False      |
+| JPKU      |            0.778 |           15.9 |      33 | False      |
+| MNGW      |            0.04  |            6.9 |     803 | False      |
+| MTMW      |           -0.222 |          988.6 |      22 | False      |
+| NGWMN     |           -0.274 |          199.2 |    1559 | False      |
+| NGWMNM    |           -0.206 |          358   |      42 | False      |
+| NGWMNX    |           -0.176 |          223.6 |      61 | False      |
+| NIGW      |            0.989 |            4.3 |     161 | True       |
+| NO        |            0.208 |          150.8 |      60 | False      |
+| NRW       |            0.991 |            6.8 |     646 | True       |
+| NRWM      |            0.942 |            9.4 |    2549 | True       |
+| NRWX      |            0.986 |            4.4 |     159 | True       |
+| NTG       |           -0.877 |           25.3 |      21 | False      |
+| NZ        |           -0.481 |           38.1 |     188 | False      |
+| NZGX      |            0.958 |            7.8 |      80 | True       |
+| PR        |           -0.497 |           23   |      31 | False      |
+| QCG       |            0.998 |            5.9 |     257 | True       |
+| QLD       |           -0.428 |          113   |     297 | False      |
+| SAG       |           -0.283 |           24.2 |     188 | False      |
+| SCT       |            0.993 |            4.3 |      17 | True       |
+| SCT2      |            0.983 |            7.7 |      21 | True       |
+| SE        |            0.919 |            7.7 |     261 | True       |
+| SH        |            0.799 |            9.5 |     752 | False      |
+| TOSG      |           -0.706 |           31.4 |     107 | False      |
+| TWDB      |           -0.102 |          461.2 |     274 | False      |
+| US        |            0.464 |          107.5 |     134 | False      |
+| USG       |           -0.319 |          201.8 |     878 | False      |
+| USGX      |           -0.577 |          139.8 |      42 | False      |
+| USGY      |            0.308 |           60.9 |     793 | False      |
+| USIVG     |           -0.672 |          168.3 |      70 | False      |
+| USX       |            0.597 |          183.1 |     297 | False      |
+| VENG      |            0.888 |            6.7 |      35 | False      |
+| VIC       |            0.087 |          172   |      62 | False      |
+
+## Verdict (2026-12-06)
+
+- New estimate: depth to groundwater at a point with no well, in the 29 countries whose wells report absolute levels. Learned from
+  the nearest wells and the point's position in the terrain (Copernicus DEM GLO-90): median error 0.72 m (59 % within 1 m), against
+  1.85 m for the 8 nearest wells alone and 2.33 m for the country's median depth. Netherlands 0.40 m, Germany 1.63 m (neighbours
+  3.92 m), France 3.82 m (7.53 m). Tested with folds by 5 km block (a first run with folds by well read 0.68 m: tubes of one
+  borehole leaked through lat/lon).
+- Networks whose levels are depths or local datums (US, India, Australia's states, New Zealand councils...) are left out here; the
+  US has its own test (G2, depth below land surface: 5.0 m with terrain vs 6.4 m neighbours).
+- Terrain is the lever: the water table follows the ground, subdued, so a point's height above its local low (rivers, valleys) says
+  most of what its neighbours cannot.
+
+# Ungauged groundwater, stage G2: depth to groundwater at a US point with no well (2026-12-06)
+
+3,866 US wells (USGS, NGWMN, state networks) converted to depth below land surface, weekly 2006-2025; each hidden in turn.
+Median depth 9.5 m; median weekly-to-seasonal swing (sd) 0.70 m.
+
+| method                                            |   wells |   median_abs_err_m |   within_3m |   within_10m |
+|:--------------------------------------------------|--------:|-------------------:|------------:|-------------:|
+| national median depth                             |    3866 |              7.399 |       0.179 |        0.66  |
+| D1 nearest well                                   |    3866 |              6.856 |       0.318 |        0.597 |
+| D2 8-well inverse distance                        |    3866 |              6.579 |       0.312 |        0.629 |
+| D3 median within 25 km                            |    3866 |              6.395 |       0.316 |        0.642 |
+| D4 learned: neighbours + terrain (Copernicus DEM) |    3866 |              5.029 |       0.367 |        0.679 |
+
+## By distance to the nearest other well
+
+| km       |   wells |   D2_median_err |   D3_median_err |   D4_median_err |   depth_median |
+|:---------|--------:|----------------:|----------------:|----------------:|---------------:|
+| < 1 km   |     283 |            2.38 |            3.52 |            3.52 |           7.12 |
+| 1-5 km   |     905 |            6.52 |            5.84 |            4.92 |          11.81 |
+| 5-20 km  |    1849 |            6.75 |            6.36 |            5.13 |           9.37 |
+| 20-50 km |     643 |            7.04 |            7.12 |            5.24 |           9.05 |
+| > 50 km  |     186 |           12    |           12    |            8.32 |          10.49 |
+
+## Verdict (2026-12-06)
+
+- Best: D4 learned: neighbours + terrain (Copernicus DEM) (folds by 5 km block; folds by well read 4.2 m: wells metres apart leaked through lat/lon). US wells are sparse (median 9.4 km to the next) and aquifers stacked, so the depth at a point is
+  known to a few metres near wells and to tens of metres far from them; the weekly movement (W1/W2) is the sellable part away
+  from wells. Pair a depth estimate with its distance class.
 
 
 <a id="ungauged-rivers-world"></a>
