@@ -10,7 +10,7 @@
   "gw_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
    "cells": 12213,
-   "stations": 21019
+   "stations": 21000
   },
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
@@ -20,7 +20,7 @@
   "rivers_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h3.json",
    "cells": 23708,
-   "stations": 23798
+   "stations": 23797
   }
  }
 }

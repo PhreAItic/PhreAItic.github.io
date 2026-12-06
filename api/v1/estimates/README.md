@@ -12,56 +12,154 @@ layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = 
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|       9486 |    0.67 |                   0.303 |      0.024 |            10.395 |
+|       7381 |   0.655 |                   0.305 |      0.028 |            10.948 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       7544 |   0.676 |      0.021 |             9.807 |
-| 5-10 km  |        768 |   0.698 |      0.035 |            11.712 |
-| 10-25 km |        792 |   0.621 |      0.032 |            13.752 |
-| 25-50 km |        382 |   0.586 |      0.045 |            15.942 |
+| < 5 km   |       5452 |   0.659 |      0.025 |            10.217 |
+| 5-10 km  |        765 |   0.697 |      0.035 |            11.504 |
+| 10-25 km |        783 |   0.625 |      0.031 |            13.192 |
+| 25-50 km |        381 |   0.58  |      0.045 |            16.149 |
 
 ## Groundwater, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      21172 |   0.653 |                   0.411 |      0.018 |             9.934 |
+|      20768 |   0.652 |                   0.412 |      0.018 |             9.929 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |      17642 |   0.66  |      0.015 |             9.39  |
-| 5-10 km  |       1616 |   0.657 |      0.03  |            11.821 |
-| 10-25 km |       1401 |   0.594 |      0.032 |            14.228 |
-| 25-50 km |        513 |   0.532 |      0.053 |            14.325 |
+| < 5 km   |      17277 |   0.659 |      0.015 |             9.412 |
+| 5-10 km  |       1585 |   0.662 |      0.028 |            11.678 |
+| 10-25 km |       1396 |   0.6   |      0.032 |            14     |
+| 25-50 km |        510 |   0.527 |      0.055 |            14.146 |
 
 ## Rivers and lakes, 1 month ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      20364 |   0.619 |                   0.512 |      0.026 |            10.176 |
+|      20017 |    0.62 |                   0.514 |      0.025 |            10.121 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       8691 |   0.597 |      0.034 |            10.894 |
-| 5-10 km  |       4727 |   0.635 |      0.021 |             9.662 |
-| 10-25 km |       5499 |   0.645 |      0.016 |             9.499 |
-| 25-50 km |       1447 |   0.592 |      0.031 |            11.462 |
+| < 5 km   |       8633 |   0.597 |      0.034 |            10.898 |
+| 5-10 km  |       4656 |   0.637 |      0.018 |             9.593 |
+| 10-25 km |       5351 |   0.646 |      0.016 |             9.48  |
+| 25-50 km |       1377 |   0.604 |      0.029 |            11.059 |
 
 ## Rivers and lakes, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      22977 |    0.67 |                   0.664 |      0.018 |             8.732 |
+|      22883 |   0.671 |                   0.664 |      0.018 |             8.733 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       9621 |   0.656 |      0.023 |             9.39  |
-| 5-10 km  |       5180 |   0.687 |      0.014 |             8.349 |
-| 10-25 km |       6301 |   0.688 |      0.012 |             7.973 |
-| 25-50 km |       1875 |   0.635 |      0.018 |             9     |
+| < 5 km   |       9583 |   0.657 |      0.023 |             9.382 |
+| 5-10 km  |       5157 |   0.687 |      0.014 |             8.338 |
+| 10-25 km |       6274 |   0.689 |      0.012 |             7.988 |
+| 25-50 km |       1869 |   0.633 |      0.018 |             9     |
 
 Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (groundwater) / 25 km (rivers) of a skilful station: api/v1/outlook/.
 
+
+<a id="ungauged-rivers-world"></a>
+# Ungauged rivers, stage R3: the French method on other countries (2026-12-06)
+
+Gauges with a published catchment area placed on GloFAS v4 cells; each hidden and rebuilt from the others. M5 is the French
+production method (nested gauge x 5-gauge specific flow). KGE / NSE: 1 = perfect.
+
+## FR
+
+1,259 gauges (1,042 with another gauge on the same river).
+
+| method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
+|:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
+| M1 nearest gauge x area                 |     1259 |        0.683 |     0.699 |        0.76  |            0.684 |             0.195 |                0.492 |
+| M2 nested gauge x area                  |     1259 |        0.706 |     0.721 |        0.784 |            0.723 |             0.178 |                0.443 |
+| M3 5-gauge specific flow                |     1259 |        0.739 |     0.766 |        0.824 |            0.786 |             0.162 |                0.364 |
+| M5 nested x 5-gauge blend               |     1259 |        0.742 |     0.797 |        0.848 |            0.801 |             0.152 |                0.357 |
+| M6 close nested (<200 km, x3) x 5-gauge |     1259 |        0.751 |     0.799 |        0.844 |            0.801 |             0.152 |                0.349 |
+
+By distance to the nearest other gauge:
+
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|---------:|
+| < 10 km  |      739 |    0.751 |    0.766 |    0.858 |
+| 10-20 km |      457 |    0.721 |    0.735 |    0.833 |
+| 20-40 km |       59 |    0.626 |    0.631 |    0.711 |
+| > 40 km  |        2 |   -2.285 |   -2.285 |  -13.553 |
+
+With / without a close nested gauge:
+
+| close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------------|---------:|---------:|---------:|---------:|
+| False          |      667 |    0.703 |    0.703 |    0.789 |
+| True           |      592 |    0.778 |    0.806 |    0.893 |
+
+## GB
+
+579 gauges (467 with another gauge on the same river).
+
+| method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
+|:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
+| M1 nearest gauge x area                 |      579 |        0.573 |     0.57  |        0.656 |            0.559 |             0.247 |                0.498 |
+| M2 nested gauge x area                  |      579 |        0.594 |     0.58  |        0.674 |            0.626 |             0.239 |                0.467 |
+| M3 5-gauge specific flow                |      579 |        0.647 |     0.653 |        0.743 |            0.698 |             0.203 |                0.435 |
+| M5 nested x 5-gauge blend               |      579 |        0.632 |     0.648 |        0.75  |            0.713 |             0.206 |                0.41  |
+| M6 close nested (<200 km, x3) x 5-gauge |      579 |        0.643 |     0.642 |        0.75  |            0.713 |             0.194 |                0.419 |
+
+By distance to the nearest other gauge:
+
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|---------:|
+| < 10 km  |      461 |    0.651 |    0.643 |    0.752 |
+| 10-20 km |      114 |    0.646 |    0.65  |    0.75  |
+| 20-40 km |        4 |    0.442 |    0.442 |    0.49  |
+
+With / without a close nested gauge:
+
+| close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------------|---------:|---------:|---------:|---------:|
+| False          |      314 |    0.588 |    0.588 |    0.65  |
+| True           |      265 |    0.688 |    0.701 |    0.812 |
+
+## US
+
+5,537 gauges (5,121 with another gauge on the same river).
+
+| method                                  |   gauges |   kge_median |   kge>0.5 |   nse_median |   nse_log_median |   abs_bias_median |   abs_q90_err_median |
+|:----------------------------------------|---------:|-------------:|----------:|-------------:|-----------------:|------------------:|---------------------:|
+| M1 nearest gauge x area                 |     5537 |        0.604 |     0.589 |        0.59  |            0.497 |             0.164 |                0.567 |
+| M2 nested gauge x area                  |     5537 |        0.629 |     0.606 |        0.645 |            0.58  |             0.143 |                0.486 |
+| M3 5-gauge specific flow                |     5537 |        0.713 |     0.72  |        0.754 |            0.691 |             0.127 |                0.467 |
+| M5 nested x 5-gauge blend               |     5537 |        0.688 |     0.68  |        0.75  |            0.686 |             0.132 |                0.467 |
+| M6 close nested (<200 km, x3) x 5-gauge |     5537 |        0.735 |     0.732 |        0.783 |            0.707 |             0.12  |                0.435 |
+
+By distance to the nearest other gauge:
+
+| km       |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------|---------:|---------:|---------:|---------:|
+| < 10 km  |     2284 |    0.755 |    0.771 |    0.826 |
+| 10-20 km |     1790 |    0.738 |    0.751 |    0.795 |
+| 20-40 km |     1177 |    0.657 |    0.683 |    0.712 |
+| > 40 km  |      282 |    0.444 |    0.479 |    0.426 |
+
+With / without a close nested gauge:
+
+| close_nested   |   gauges |   kge_M3 |   kge_M6 |   nse_M6 |
+|:---------------|---------:|---------:|---------:|---------:|
+| False          |     2689 |    0.658 |    0.658 |    0.671 |
+| True           |     2848 |    0.777 |    0.812 |    0.879 |
+
+## Verdict (2026-12-06)
+
+- The French method carries to the US (5,537 gauges) and Great Britain (579): median NSE 0.75-0.78 at a point with no gauge.
+- Improvement found on the way: a gauge on the same river counts only within 200 km along the river and x3 in catchment area
+  (M6). US KGE 0.713 -> 0.735, NSE 0.754 -> 0.783 (the old rule took gauges 1,000+ km down the Mississippi as nested); Great
+  Britain ties (NSE 0.75); France KGE 0.742 -> 0.751, NSE 0.848 -> 0.844. M6 is the method for the US and Great Britain;
+  France keeps M7 (geology-matched donors added, KGE 0.756, NSE 0.856).
+- With a close gauge on the same river: US KGE 0.81 (NSE 0.88), Great Britain 0.70 (0.81), France 0.81 (0.89).
 
 <a id="dynamics-world"></a>
 # Ungauged stage W1: a station's weekly behaviour rebuilt from its neighbours, every country held (2026-12-05)

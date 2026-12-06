@@ -75,6 +75,8 @@ const A = "api/v1/estimates/";
 const LAYERS = [
   {key:"river_dynamics_ungauged_world", label:"Rivers & lakes, behaviour (world)", metric:"nse_net", name:"NSE", good:0.7, bad:0.4, hi:true, unit:""},
   {key:"groundwater_dynamics_ungauged_world", label:"Groundwater, behaviour (world)", metric:"nse_net", name:"NSE", good:0.7, bad:0.4, hi:true, unit:""},
+  {key:"river_flow_ungauged_us", label:"River flow (US)", metric:"M6_kge", name:"KGE", good:0.75, bad:0.5, hi:true, unit:""},
+  {key:"river_flow_ungauged_gb", label:"River flow (Great Britain)", metric:"M6_kge", name:"KGE", good:0.75, bad:0.5, hi:true, unit:""},
   {key:"river_flow_ungauged_fr", label:"Rivers (France)", metric:"kge", name:"KGE", good:0.75, bad:0.5, hi:true, unit:""},
   {key:"groundwater_level_ungauged_nl", label:"Groundwater level (Netherlands)", metric:"L2_abs_err", name:"mean-level error", good:0.25, bad:0.75, hi:false, unit:" m"},
   {key:"water_temperature_ungauged", label:"Water temperature", metric:"T2_rmse", name:"RMSE", good:1.5, bad:2.5, hi:false, unit:" °C"},
