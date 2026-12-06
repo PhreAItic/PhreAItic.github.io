@@ -59,7 +59,7 @@
   "snow_water_ungauged_ca": {
    "file": "https://phreaitic.github.io/api/v1/estimates/snow_water_ungauged_ca.json",
    "what": "weekly snow water equivalent where there is no Canadian snow station: how well it is rebuilt, tested at 902 CanSWE stations (pillows and snow courses) each hidden in turn",
-   "trust": "median NSE 0.69; April-1 SWE within 24 %, yearly peak within 18 %"
+   "trust": "median NSE 0.66; April-1 SWE within 25 %, yearly peak within 18 %"
   },
   "network_losses_fr": {
    "file": "https://phreaitic.github.io/api/v1/estimates/network_losses_fr.json",
