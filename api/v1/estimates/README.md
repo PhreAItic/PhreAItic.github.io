@@ -780,6 +780,55 @@ In Canada the plain 5-station blend (S2) is best: NSE 0.69, April-1 SWE within 2
 Snow courses are read once or twice a month, too few points to train the learned model (S4 0.58); the elevation regression
 hurts where donors sit in other valleys. S2 is the Canadian method.
 
+<a id="snow-depth-world"></a>
+# Missing-data item 12: snow depth where there is no station (every country, depth tier, 2026-12-06)
+
+9026 snow depth (cm), the depth tier's stations in every country, weekly November-June 2001-2025, each hidden in turn.
+
+| method                       |   stations |   nse_median |   nse>0.5 |   apr1_abs_err_median |   peak_abs_err_median |
+|:-----------------------------|-----------:|-------------:|----------:|----------------------:|----------------------:|
+| nearest station              |       8375 |        0.58  |     0.555 |                 0.529 |                 0.262 |
+| 5-station blend              |       8399 |        0.667 |     0.62  |                 0.409 |                 0.234 |
+| blend x elevation regression |       8393 |        0.689 |     0.681 |                 0.394 |                 0.246 |
+| learned (donors + elevation) |       8399 |        0.696 |     0.718 |                 0.367 |                 0.266 |
+
+## By distance to the nearest other station
+
+| km        |   stations |   nse_S4 |   apr1_err_S4 |
+|:----------|-----------:|---------:|--------------:|
+| < 10 km   |       2838 |    0.733 |         0.348 |
+| 10-25 km  |       3651 |    0.702 |         0.401 |
+| 25-50 km  |       1393 |    0.622 |         0.318 |
+| 50-150 km |        519 |    0.581 |         0.347 |
+
+## By country (>= 20 stations)
+
+| iso2   |   stations |   nse_S2 |   nse_S3 |   nse_S4 |   apr1_err_S2 |   apr1_err_S4 |
+|:-------|-----------:|---------:|---------:|---------:|--------------:|--------------:|
+| US     |       5051 |    0.648 |    0.645 |    0.655 |         0.441 |         0.391 |
+| DE     |        777 |    0.794 |    0.844 |    0.839 |         0.907 |         0.646 |
+| CA     |        441 |    0.481 |    0.459 |    0.526 |         0.39  |         0.471 |
+| SE     |        397 |    0.874 |    0.868 |    0.857 |         0.144 |         0.196 |
+| AT     |        267 |    0.521 |    0.738 |    0.714 |         0.986 |         0.477 |
+| JP     |        250 |    0.653 |    0.683 |    0.67  |         0.582 |         0.596 |
+| RU     |        245 |    0.78  |    0.73  |    0.725 |         0.236 |         0.306 |
+| CH     |        212 |   -0.162 |    0.531 |    0.557 |         0.567 |         0.303 |
+| FR     |        176 |   -0.158 |    0.424 |    0.47  |         0.49  |         0.483 |
+| NO     |        170 |    0.521 |    0.614 |    0.623 |         0.461 |         0.472 |
+| FI     |        140 |    0.885 |    0.899 |    0.879 |         0.158 |         0.179 |
+| NL     |         74 |    0.882 |    0.873 |    0.864 |       nan     |       nan     |
+| CZ     |         62 |    0.481 |    0.743 |    0.797 |         0.848 |         0.544 |
+| BY     |         27 |    0.836 |    0.84  |    0.827 |       nan     |       nan     |
+| IT     |         21 |   -0.004 |    0.245 |   -0.14  |         0.483 |         0.468 |
+
+## Verdict (2026-12-06)
+
+- Snow depth at a point with no station, every country of the depth tier: the learned model (donors + elevation) rebuilds the weekly
+  depth at median NSE 0.70 over 8,399 hidden stations, April-1 depth within 37 % (nearest station 53 %).
+- Elevation is what matters in mountains: Switzerland -0.16 (5-station blend) -> 0.56, France -0.16 -> 0.47, Austria 0.52 -> 0.71;
+  flat snowy countries are easy with any method (Sweden 0.86, Germany 0.84, Finland 0.88).
+- Co-located duplicates (one Austrian site under two ids) are never donors; the first run read Austria at 0.999 because of them.
+
 <a id="small-reservoirs"></a>
 # Missing-data item 11 (pilot): how full a small reservoir is, from Sentinel-2 water area (2026-12-05)
 
