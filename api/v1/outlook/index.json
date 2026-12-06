@@ -4,23 +4,23 @@
  "files": {
   "gw_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h1.json",
-   "cells": 7156,
-   "stations": 7766
+   "cells": 7145,
+   "stations": 7615
   },
   "gw_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
-   "cells": 12286,
-   "stations": 21188
+   "cells": 12215,
+   "stations": 21063
   },
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
-   "cells": 19193,
-   "stations": 21066
+   "cells": 19111,
+   "stations": 21025
   },
   "rivers_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h3.json",
-   "cells": 23725,
-   "stations": 23900
+   "cells": 23714,
+   "stations": 23893
   }
  }
 }
