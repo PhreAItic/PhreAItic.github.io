@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "files": {
   "river_flow_ungauged_fr": {
    "file": "https://phreaitic.github.io/api/v1/estimates/river_flow_ungauged_fr.json",
@@ -54,7 +54,7 @@
   "snow_depth_ungauged_world": {
    "file": "https://phreaitic.github.io/api/v1/estimates/snow_depth_ungauged_world.json",
    "what": "weekly snow depth where there is no snow station, 32 countries: how well it is rebuilt, tested at 8,399 stations each hidden in turn",
-   "trust": "median NSE 0.70; April-1 depth within 37%; Alps: Switzerland 0.56, Austria 0.71, France 0.47; Sweden 0.86, Germany 0.84"
+   "trust": "median NSE 0.69; April-1 depth within 37%; Alps: Switzerland 0.56, Austria 0.71, France 0.47; Sweden 0.86, Germany 0.84"
   },
   "snow_water_ungauged_ca": {
    "file": "https://phreaitic.github.io/api/v1/estimates/snow_water_ungauged_ca.json",

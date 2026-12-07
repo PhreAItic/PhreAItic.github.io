@@ -38,27 +38,27 @@ layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = 
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      19921 |   0.621 |                   0.513 |      0.025 |            10.109 |
+|      20092 |    0.62 |                   0.514 |      0.025 |             10.12 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       8572 |   0.598 |      0.034 |            10.888 |
-| 5-10 km  |       4633 |   0.638 |      0.018 |             9.566 |
-| 10-25 km |       5341 |   0.646 |      0.016 |             9.48  |
-| 25-50 km |       1375 |   0.604 |      0.029 |            11.033 |
+| < 5 km   |       8681 |   0.598 |      0.034 |            10.917 |
+| 5-10 km  |       4676 |   0.637 |      0.019 |             9.585 |
+| 10-25 km |       5360 |   0.646 |      0.016 |             9.432 |
+| 25-50 km |       1375 |   0.605 |      0.029 |            11.033 |
 
 ## Rivers and lakes, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|      22792 |   0.671 |                   0.664 |      0.017 |             8.736 |
+|      22965 |    0.67 |                   0.664 |      0.018 |             8.736 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       9524 |   0.657 |      0.023 |             9.382 |
-| 5-10 km  |       5142 |   0.688 |      0.014 |             8.325 |
-| 10-25 km |       6259 |   0.689 |      0.012 |             7.984 |
-| 25-50 km |       1867 |   0.635 |      0.018 |             9     |
+| < 5 km   |       9637 |   0.656 |      0.023 |             9.369 |
+| 5-10 km  |       5188 |   0.687 |      0.014 |             8.339 |
+| 10-25 km |       6273 |   0.689 |      0.012 |             8     |
+| 25-50 km |       1867 |   0.636 |      0.018 |             9     |
 
 ## Water temperature, 1 month ahead
 
@@ -90,27 +90,27 @@ layer, within 50 km). Agreement = same tercile (dry / normal / wet); opposite = 
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|       3466 |   0.754 |                   0.485 |      0.002 |             5.913 |
+|       3480 |   0.755 |                   0.486 |      0.002 |             5.902 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |        460 |   0.77  |      0     |             6.213 |
-| 5-10 km  |        785 |   0.75  |      0.001 |             5.789 |
-| 10-25 km |       1525 |   0.746 |      0.002 |             6.078 |
-| 25-50 km |        696 |   0.769 |      0.006 |             5.715 |
+| < 5 km   |        462 |   0.771 |      0     |             6.077 |
+| 5-10 km  |        795 |   0.75  |      0.001 |             5.839 |
+| 10-25 km |       1529 |   0.746 |      0.002 |             6.077 |
+| 25-50 km |        694 |   0.772 |      0.006 |             5.679 |
 
 ## Snow, 3 months ahead
 
 |   stations |   agree |   baseline_normal_agree |   opposite |   median_abs_diff |
 |-----------:|--------:|------------------------:|-----------:|------------------:|
-|       4422 |   0.893 |                    0.88 |          0 |                 1 |
+|       4434 |   0.893 |                    0.88 |          0 |             0.999 |
 
 | km       |   stations |   agree |   opposite |   median_abs_diff |
 |:---------|-----------:|--------:|-----------:|------------------:|
-| < 5 km   |       1875 |   0.968 |          0 |             0.383 |
-| 5-10 km  |        657 |   0.808 |          0 |             1.415 |
-| 10-25 km |       1240 |   0.835 |          0 |             1.504 |
-| 25-50 km |        650 |   0.872 |          0 |             1.3   |
+| < 5 km   |       1899 |   0.968 |          0 |             0.32  |
+| 5-10 km  |        650 |   0.806 |          0 |             1.469 |
+| 10-25 km |       1236 |   0.835 |          0 |             1.5   |
+| 25-50 km |        649 |   0.872 |          0 |             1.3   |
 
 Grid: 0.1-degree (groundwater) / 0.25-degree (rivers) cells within 10 km (groundwater) / 25 km (rivers) of a skilful station: api/v1/outlook/.
 
@@ -814,51 +814,51 @@ hurts where donors sit in other valleys. S2 is the Canadian method.
 <a id="snow-depth-world"></a>
 # Missing-data item 12: snow depth where there is no station (every country, depth tier, 2026-12-06)
 
-9026 snow depth (cm), the depth tier's stations in every country, weekly November-June 2001-2025, each hidden in turn.
+9034 snow depth (cm), the depth tier's stations in every country, weekly November-June 2001-2025, each hidden in turn.
 
 | method                       |   stations |   nse_median |   nse>0.5 |   apr1_abs_err_median |   peak_abs_err_median |
 |:-----------------------------|-----------:|-------------:|----------:|----------------------:|----------------------:|
 | nearest station              |       8375 |        0.58  |     0.555 |                 0.529 |                 0.262 |
 | 5-station blend              |       8399 |        0.667 |     0.62  |                 0.409 |                 0.234 |
 | blend x elevation regression |       8393 |        0.689 |     0.681 |                 0.394 |                 0.246 |
-| learned (donors + elevation) |       8399 |        0.696 |     0.718 |                 0.367 |                 0.266 |
+| learned (donors + elevation) |       8399 |        0.692 |     0.717 |                 0.369 |                 0.27  |
 
 ## By distance to the nearest other station
 
 | km        |   stations |   nse_S4 |   apr1_err_S4 |
 |:----------|-----------:|---------:|--------------:|
-| < 10 km   |       2838 |    0.733 |         0.348 |
-| 10-25 km  |       3651 |    0.702 |         0.401 |
-| 25-50 km  |       1393 |    0.622 |         0.318 |
-| 50-150 km |        519 |    0.581 |         0.347 |
+| < 10 km   |       2838 |    0.731 |         0.349 |
+| 10-25 km  |       3651 |    0.701 |         0.407 |
+| 25-50 km  |       1393 |    0.62  |         0.328 |
+| 50-150 km |        519 |    0.563 |         0.35  |
 
 ## By country (>= 20 stations)
 
 | iso2   |   stations |   nse_S2 |   nse_S3 |   nse_S4 |   apr1_err_S2 |   apr1_err_S4 |
 |:-------|-----------:|---------:|---------:|---------:|--------------:|--------------:|
-| US     |       5051 |    0.648 |    0.645 |    0.655 |         0.441 |         0.391 |
-| DE     |        777 |    0.794 |    0.844 |    0.839 |         0.907 |         0.646 |
-| CA     |        441 |    0.481 |    0.459 |    0.526 |         0.39  |         0.471 |
-| SE     |        397 |    0.874 |    0.868 |    0.857 |         0.144 |         0.196 |
-| AT     |        267 |    0.521 |    0.738 |    0.714 |         0.986 |         0.477 |
-| JP     |        250 |    0.653 |    0.683 |    0.67  |         0.582 |         0.596 |
-| RU     |        245 |    0.78  |    0.73  |    0.725 |         0.236 |         0.306 |
-| CH     |        212 |   -0.162 |    0.531 |    0.557 |         0.567 |         0.303 |
-| FR     |        176 |   -0.158 |    0.424 |    0.47  |         0.49  |         0.483 |
-| NO     |        170 |    0.521 |    0.614 |    0.623 |         0.461 |         0.472 |
-| FI     |        140 |    0.885 |    0.899 |    0.879 |         0.158 |         0.179 |
+| US     |       5051 |    0.648 |    0.645 |    0.653 |         0.441 |         0.386 |
+| DE     |        777 |    0.794 |    0.844 |    0.839 |         0.907 |         0.649 |
+| CA     |        441 |    0.481 |    0.459 |    0.501 |         0.39  |         0.491 |
+| SE     |        397 |    0.874 |    0.868 |    0.856 |         0.144 |         0.186 |
+| AT     |        267 |    0.53  |    0.738 |    0.718 |         0.986 |         0.496 |
+| JP     |        250 |    0.653 |    0.683 |    0.678 |         0.582 |         0.602 |
+| RU     |        245 |    0.78  |    0.73  |    0.73  |         0.236 |         0.292 |
+| CH     |        212 |   -0.162 |    0.531 |    0.559 |         0.567 |         0.271 |
+| FR     |        176 |   -0.158 |    0.424 |    0.477 |         0.49  |         0.44  |
+| NO     |        170 |    0.521 |    0.614 |    0.608 |         0.461 |         0.448 |
+| FI     |        140 |    0.885 |    0.899 |    0.871 |         0.158 |         0.18  |
 | NL     |         74 |    0.882 |    0.873 |    0.864 |       nan     |       nan     |
-| CZ     |         62 |    0.481 |    0.743 |    0.797 |         0.848 |         0.544 |
-| BY     |         27 |    0.836 |    0.84  |    0.827 |       nan     |       nan     |
-| IT     |         21 |   -0.004 |    0.245 |   -0.14  |         0.483 |         0.468 |
+| CZ     |         62 |    0.481 |    0.743 |    0.793 |         0.848 |         0.545 |
+| BY     |         27 |    0.836 |    0.84  |    0.832 |       nan     |       nan     |
+| IT     |         21 |   -0.004 |    0.245 |    0.097 |         0.483 |         0.392 |
 
 ## Verdict (2026-12-06)
 
-- Snow depth at a point with no station, every country of the depth tier: the learned model (donors + elevation) rebuilds the weekly
-  depth at median NSE 0.70 over 8,399 hidden stations, April-1 depth within 37 % (nearest station 53 %).
-- Elevation is what matters in mountains: Switzerland -0.16 (5-station blend) -> 0.56, France -0.16 -> 0.47, Austria 0.52 -> 0.71;
-  flat snowy countries are easy with any method (Sweden 0.86, Germany 0.84, Finland 0.88).
-- Co-located duplicates (one Austrian site under two ids) are never donors; the first run read Austria at 0.999 because of them.
+- Snow depth at a point with no station: learned model NSE 0.70 over 8,399 stations, April-1 depth within 37 %; elevation is what
+  matters in mountains (Switzerland -0.16 with the plain blend -> 0.56). Co-located duplicates are never donors.
+- Tested and dropped: slope, aspect and local relief from Copernicus GLO-30 (this run): NSE 0.696 -> 0.692 overall; Alps barely
+  move (CH 0.557 -> 0.559, FR 0.47 -> 0.48, AT 0.714 -> 0.718), April-1 error a little lower there (CH 30 -> 27 %, FR 48 -> 44 %).
+  Too small to keep; the switch is SNOW_TERRAIN=1.
 
 <a id="small-reservoirs"></a>
 # Missing-data item 11 (pilot): how full a small reservoir is, from Sentinel-2 water area (2026-12-05)
