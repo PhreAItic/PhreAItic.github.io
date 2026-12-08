@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "what": "the forecast percentile between stations: where the coming months sit in the local history (0 driest/lowest on record, 100 wettest/highest), blended from the skilful forecasts of the nearest stations",
  "files": {
   "gw_h1": {
@@ -9,8 +9,8 @@
   },
   "gw_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
-   "cells": 12387,
-   "stations": 21171
+   "cells": 12385,
+   "stations": 21170
   },
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
