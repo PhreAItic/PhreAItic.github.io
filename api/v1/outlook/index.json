@@ -4,33 +4,33 @@
  "files": {
   "gw_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h1.json",
-   "cells": 6655,
-   "stations": 6468
+   "cells": 6424,
+   "stations": 6338
   },
   "gw_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
-   "cells": 12394,
-   "stations": 21156
+   "cells": 12344,
+   "stations": 21108
   },
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
-   "cells": 21355,
-   "stations": 20819
+   "cells": 21257,
+   "stations": 20764
   },
   "rivers_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h3.json",
-   "cells": 24804,
-   "stations": 24676
+   "cells": 24809,
+   "stations": 24703
   },
   "temp_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/temp_h1.json",
-   "cells": 3542,
-   "stations": 2363
+   "cells": 3567,
+   "stations": 2374
   },
   "temp_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/temp_h3.json",
-   "cells": 4532,
-   "stations": 2816
+   "cells": 4561,
+   "stations": 2834
   },
   "snow_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/snow_h1.json",
