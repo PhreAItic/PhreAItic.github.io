@@ -4,13 +4,13 @@
  "files": {
   "gw_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h1.json",
-   "cells": 6952,
-   "stations": 7327
+   "cells": 6976,
+   "stations": 7337
   },
   "gw_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/gw_h3.json",
-   "cells": 12759,
-   "stations": 22194
+   "cells": 12775,
+   "stations": 22203
   },
   "rivers_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/rivers_h1.json",
