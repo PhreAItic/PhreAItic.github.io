@@ -35,12 +35,12 @@
   "snow_h1": {
    "file": "https://phreaitic.github.io/api/v1/outlook/snow_h1.json",
    "cells": 7691,
-   "stations": 3969
+   "stations": 3996
   },
   "snow_h3": {
    "file": "https://phreaitic.github.io/api/v1/outlook/snow_h3.json",
    "cells": 7859,
-   "stations": 4970
+   "stations": 4997
   }
  }
 }
